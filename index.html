@@ -1,380 +1,141 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#21183D">
-<title>HeartLink — Connecting People</title>
-<meta name="description" content="Discover friendships and communities with HeartLink Zimbabwe.">
-<style>
-:root {
-  --purple:#7547E8;
-  --dark:#21183D;
-  --coral:#FF526D;
-  --bg:#F8F6FC;
-  --ink:#302942;
-  --muted:#777185;
-}
-* {box-sizing:border-box}
-body {
-  margin:0;
-  font-family:Arial,sans-serif;
-  color:var(--ink);
-  line-height:1.6;
-}
-header {
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:12px 6%;
-  border-bottom:1px solid #eeeaf5;
-  background:#fff;
-  position:sticky;
-  top:0;
-  z-index:5;
-}
-.brand {
-  display:flex;
-  align-items:center;
-  text-decoration:none;
-}
-.brand img {
-  height:52px;
-  width:auto;
-  max-width:190px;
-  object-fit:contain;
-}
-nav {
-  display:flex;
-  gap:18px;
-  align-items:center;
-}
-nav a {
-  color:var(--ink);
-  text-decoration:none;
-  font-size:14px;
-  font-weight:600;
-}
-.btn {
-  display:inline-block;
-  border:0;
-  border-radius:10px;
-  padding:12px 19px;
-  font-weight:700;
-  text-decoration:none;
-  cursor:pointer;
-  font-size:14px;
-}
-.primary {background:var(--purple);color:white}
-.outline {border:1px solid #ded4f5;color:var(--purple);background:white}
-.hero {
-  background:linear-gradient(135deg,#21183D,#49317C);
-  color:white;
-  text-align:center;
-  padding:82px 7%;
-}
-.hero .eyebrow {
-  letter-spacing:2px;
-  color:#e2d5ff;
-  font-size:12px;
-  font-weight:700;
-}
-h1 {
-  font-size:clamp(38px,7vw,62px);
-  line-height:1.12;
-  margin:17px 0;
-}
-h1 span {color:#ff8294}
-.hero p {
-  max-width:620px;
-  margin:0 auto 25px;
-  color:#e3ddef;
-}
-.actions {
-  display:flex;
-  gap:12px;
-  justify-content:center;
-  flex-wrap:wrap;
-}
-section {padding:65px 7%}
-.heading {
-  text-align:center;
-  max-width:680px;
-  margin:0 auto 35px;
-}
-.heading h2 {
-  font-size:32px;
-  color:var(--dark);
-  margin:0 0 8px;
-}
-.heading p,.muted {color:var(--muted)}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-.card {
-  padding:24px;
-  border:1px solid #eee9f6;
-  border-radius:17px;
-  background:#fff;
-}
-.feature {background:var(--bg)}
-.icon {font-size:28px}
-.card h3 {margin:8px 0;color:var(--dark)}
-.pricing {background:#f8f6fc}
-.price {
-  font-size:38px;
-  font-weight:800;
-  color:var(--purple);
-  margin:8px 0;
-}
-.price small {
-  font-size:14px;
-  color:var(--muted);
-  font-weight:400;
-}
-.plan {
-  display:flex;
-  flex-direction:column;
-}
-.plan ul {
-  padding-left:20px;
-  color:var(--muted);
-  font-size:14px;
-  flex:1;
-}
-.plan .btn {
-  width:100%;
-  text-align:center;
-  margin-top:12px;
-}
-.plan.pro {border:2px solid var(--purple)}
-.tag {
-  display:inline-block;
-  padding:4px 9px;
-  border-radius:20px;
-  background:#eee7ff;
-  color:#6134ce;
-  font-size:11px;
-  font-weight:700;
-}
-.notice {
-  font-size:13px;
-  color:var(--muted);
-  text-align:center;
-  margin:22px auto 0;
-  max-width:760px;
-}
-.support {
-  background:var(--dark);
-  color:white;
-  text-align:center;
-}
-.support h2 {font-size:30px;margin:0 0 8px}
-.support p {color:#d5cbe6}
-.support-card {
-  max-width:560px;
-  margin:25px auto 0;
-  padding:24px;
-  border:1px solid #51466a;
-  border-radius:16px;
-}
-.support-number {
-  font-size:25px;
-  font-weight:800;
-  letter-spacing:1px;
-  margin:10px 0;
-}
-footer {
-  background:#18112d;
-  color:white;
-  text-align:center;
-  padding:30px 7%;
-  font-size:13px;
-}
-footer p {color:#beb2d3}
-.modal {
-  display:none;
-  position:fixed;
-  inset:0;
-  background:#0009;
-  z-index:10;
-  align-items:center;
-  justify-content:center;
-  padding:18px;
-}
-.modal-box {
-  max-width:420px;
-  background:white;
-  border-radius:17px;
-  padding:25px;
-  width:100%;
-}
-.modal-box h3 {margin-top:0;color:var(--dark)}
-.modal-box p {color:var(--muted);font-size:14px}
-.close {
-  float:right;
-  border:0;
-  background:none;
-  font-size:22px;
-  cursor:pointer;
-}
-@media(max-width:760px) {
-  nav a:not(.nav-cta) {display:none}
-  .grid {grid-template-columns:1fr}
-  section {padding:52px 6%}
-  .hero {padding:68px 6%}
-  .heading h2 {font-size:27px}
-  .brand img {height:43px;max-width:145px}
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#21183D">
+  <title>HeartLink | Connecting People</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <a class="brand" href="#" aria-label="HeartLink home">
-    <img src="heartlink-logo.png" alt="HeartLink Logo">
-  </a>
-  <nav>
+<header class="topbar">
+  <a class="brand" href="#home">Heart<span>Link</span></a>
+  <button id="menuToggle" aria-label="Open menu">☰</button>
+  <nav id="navigation">
+    <a href="#home">Home</a>
     <a href="#about">About</a>
     <a href="#features">Features</a>
-    <a href="#plans">Plans</a>
-    <a href="#support">Support</a>
-    <a class="btn primary nav-cta" href="#plans">View plans</a>
+    <a href="#membership">Membership</a>
+    <button class="btn primary" id="openLogin">Login</button>
+    <button class="btn secondary" id="openRegister">Join HeartLink</button>
   </nav>
 </header>
 <main>
-<section class="hero">
-  <div class="eyebrow">ZIMBABWE · FRIENDSHIP · COMMUNITY</div>
-  <h1>Real connections.<br><span>Meaningful friendships.</span></h1>
-  <p>Discover people who share your interests, build friendships and find your community with HeartLink.</p>
-  <div class="actions">
-    <a class="btn primary" href="#features">Explore HeartLink</a>
-    <a class="btn outline" href="#plans">Membership plans</a>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="eyebrow">WELCOME TO HEARTLINK</p>
+    <h1>Connecting People.<br><span>Building Friendships.</span></h1>
+    <p>Discover communities, meet new people and build meaningful friendships.</p>
+    <button class="btn primary" id="heroJoin">Get Started</button>
+    <a class="text-link" href="#about">Learn more</a>
+  </div>
+  <div class="hero-art" aria-hidden="true">💜</div>
+</section>
+<section class="section" id="about">
+  <p class="eyebrow">OUR PURPOSE</p>
+  <h2>Welcome to HeartLink</h2>
+  <p>HeartLink is a community platform designed to help people connect, communicate and build positive friendships.</p>
+</section>
+<section class="section features" id="features">
+  <p class="eyebrow">WHAT WE OFFER</p>
+  <h2>Explore HeartLink</h2>
+  <div class="card-grid">
+    <article class="feature-card">
+      <span>🌍</span>
+      <h3>Discover</h3>
+      <p>Explore people and communities.</p>
+    </article>
+    <article class="feature-card">
+      <span>💬</span>
+      <h3>Messaging</h3>
+      <p>Communicate with accepted connections.</p>
+    </article>
+    <article class="feature-card">
+      <span>👤</span>
+      <h3>Your Profile</h3>
+      <p>Share your interests and introduce yourself.</p>
+    </article>
+    <article class="feature-card">
+      <span>🛡️</span>
+      <h3>Safety</h3>
+      <p>Access privacy, blocking and reporting controls.</p>
+    </article>
   </div>
 </section>
-<section id="about">
-  <div class="heading">
-    <h2>Welcome to HeartLink</h2>
-    <p>A friendship-focused social platform being built to help people connect through shared interests and positive communities.</p>
-  </div>
-</section>
-<section class="feature" id="features">
-  <div class="heading">
-    <h2>Connect in your own way</h2>
-    <p>Useful tools for discovering people and building respectful friendships.</p>
-  </div>
-  <div class="grid">
-    <article class="card">
-      <div class="icon">👥</div>
-      <h3>Discover people</h3>
-      <p class="muted">Explore community members and shared interests.</p>
-    </article>
-    <article class="card">
-      <div class="icon">💬</div>
-      <h3>Private messaging</h3>
-      <p class="muted">Communicate within HeartLink without publishing your phone number.</p>
-    </article>
-    <article class="card">
-      <div class="icon">🛡️</div>
-      <h3>Safety controls</h3>
-      <p class="muted">Blocking, reporting and essential privacy controls stay free.</p>
-    </article>
-  </div>
-</section>
-<section class="pricing" id="plans">
-  <div class="heading">
-    <h2>Choose your membership</h2>
-    <p>Monthly plans for extra features. All prices are in US dollars.</p>
-  </div>
-  <div class="grid">
-    <article class="card plan">
+<section class="section membership" id="membership">
+  <p class="eyebrow">MEMBERSHIP</p>
+  <h2>Choose your membership</h2>
+  <div class="card-grid">
+    <article class="plan-card">
       <h3>Free</h3>
-      <div class="price">$0 <small>/ month</small></div>
-      <ul>
-        <li>Create a profile</li>
-        <li>Discover people</li>
-        <li>Limited messaging</li>
-        <li>Block and report users</li>
-        <li>Privacy and safety controls</li>
-      </ul>
-      <button class="btn outline" type="button" onclick="showPlan('Free')">Current free option</button>
+      <div class="price">$0<span>/month</span></div>
+      <p>Basic community access.</p>
+      <button class="btn secondary" id="freePlan">Get Started</button>
     </article>
-    <article class="card plan">
-      <span class="tag">PREMIUM</span>
+    <article class="plan-card featured">
       <h3>Premium</h3>
-      <div class="price">$1.00 <small>/ month</small></div>
-      <ul>
-        <li>More messaging access</li>
-        <li>Extra profile themes</li>
-        <li>Additional customisation</li>
-        <li>30-day membership</li>
-      </ul>
-      <button class="btn primary" type="button" onclick="showPayment('Premium','$1.00')">Continue with EcoCash</button>
+      <div class="price">$1<span>/month</span></div>
+      <p>Additional messaging access and profile customisation.</p>
+      <button class="btn primary" data-plan="Premium">Choose Premium</button>
     </article>
-    <article class="card plan pro">
-      <span class="tag">TOP PLAN</span>
+    <article class="plan-card">
       <h3>Pro</h3>
-      <div class="price">$1.99 <small>/ month</small></div>
-      <ul>
-        <li>Unlimited messaging, subject to safety rules</li>
-        <li>Additional profile features</li>
-        <li>Enhanced customisation</li>
-        <li>30-day membership</li>
-      </ul>
-      <button class="btn primary" type="button" onclick="showPayment('Pro','$1.99')">Continue with EcoCash</button>
+      <div class="price">$1.99<span>/month</span></div>
+      <p>Additional profile and messaging features.</p>
+      <button class="btn primary" data-plan="Pro">Choose Pro</button>
     </article>
   </div>
-  <p class="notice">
-    Membership features are proposed and will activate only after secure payment verification is implemented. Blocking, reporting and core privacy protections are always free. Paid features should only be offered where permitted by the member's age and applicable rules.
-  </p>
+  <p class="small-note">Membership features are subject to age eligibility and platform rules. Safety and privacy tools are always free.</p>
 </section>
-<section id="support" class="support">
-  <h2>We're here to help.</h2>
-  <p>Contact HeartLink support for account, membership or technical questions.</p>
-  <div class="support-card">
-    <div>Official WhatsApp support</div>
-    <div class="support-number">0714562509</div>
-    <a class="btn primary" href="https://wa.me/263714562509?text=Hello%20HeartLink%20Support" target="_blank" rel="noopener">Chat with support</a>
-    <p style="font-size:12px;margin:16px 0 0">
-      Never share your EcoCash PIN or one-time password with anyone, including support.
-    </p>
-  </div>
+<section class="section safety">
+  <h2>Your safety matters</h2>
+  <p>HeartLink will provide reporting, blocking, privacy settings and moderation tools to support a safer community.</p>
+</section>
+<section class="section support">
+  <h2>Need help?</h2>
+  <p>Contact the HeartLink support team on WhatsApp.</p>
+  <a class="btn primary" href="https://wa.me/263714562509?text=Hi%2C%20I%20need%20help%20with%20HeartLink." target="_blank" rel="noopener">Contact Support</a>
 </section>
 </main>
 <footer>
-  <strong>HeartLink</strong>
+  <a class="brand" href="#home">Heart<span>Link</span></a>
   <p>Connecting People. Building Friendships.</p>
-  <p>Zimbabwe · 2027</p>
   <p>© 2027 HeartLink. All rights reserved.</p>
+  <a href="#membership">Membership</a>
+  <a href="#features">Features</a>
 </footer>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+<!-- Authentication -->
+<div class="modal" id="authModal" aria-hidden="true">
   <div class="modal-box">
-    <button class="close" onclick="closeModal()" aria-label="Close">&times;</button>
-    <h3 id="modalTitle">EcoCash payment</h3>
-    <p id="modalText"></p>
-    <p><strong>Payment status:</strong> Not available yet</p>
-    <p>EcoCash merchant details and secure transaction verification must be configured before payments can be accepted. Do not send money to an unverified number.</p>
-    <button class="btn primary" onclick="closeModal()">Close</button>
+    <button class="close-modal" data-close aria-label="Close">×</button>
+    <h2 id="authTitle">Join HeartLink</h2>
+    <form id="authForm">
+      <label for="authName">Username</label>
+      <input id="authName" type="text" autocomplete="username" placeholder="Choose a username" required>
+      <label for="authEmail">Email address</label>
+      <input id="authEmail" type="email" autocomplete="email" placeholder="Your email" required>
+      <label for="authPassword">Password</label>
+      <input id="authPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required>
+      <label class="consent">
+        <input id="ageConfirm" type="checkbox" required>
+        I confirm that I meet HeartLink's age eligibility requirements.
+      </label>
+      <button class="btn primary full" type="submit">Continue</button>
+      <p id="authMessage" role="status"></p>
+    </form>
   </div>
 </div>
-<script>
-function showPayment(plan,price) {
-  document.getElementById('modalTitle').textContent=plan+' membership';
-  document.getElementById('modalText').textContent='Selected plan: '+plan+' — '+price+' for 30 days.';
-  document.getElementById('modal').style.display='flex';
-}
-function showPlan(plan) {
-  document.getElementById('modalTitle').textContent=plan+' membership';
-  document.getElementById('modalText').textContent='You can explore HeartLink with the free membership.';
-  document.getElementById('modal').style.display='flex';
-}
-function closeModal() {
-  document.getElementById('modal').style.display='none';
-}
-document.getElementById('modal').addEventListener('click',function(e) {
-  if(e.target.id==='modal') closeModal();
-});
-</script>
+<!-- Membership payment request -->
+<div class="modal" id="paymentModal" aria-hidden="true">
+  <div class="modal-box">
+    <button class="close-modal" data-close aria-label="Close">×</button>
+    <h2>Membership payment</h2>
+    <p id="paymentDescription">Selected membership</p>
+    <p>Continue to HeartLink WhatsApp support to request EcoCash payment instructions.</p>
+    <button class="btn primary full" id="whatsappPayment">Continue with WhatsApp</button>
+    <p class="small-note">Your membership will only activate after payment is verified. Never share your EcoCash PIN or OTP.</p>
+  </div>
+</div>
+<script src="app.js"></script>
 </body>
 </html>
