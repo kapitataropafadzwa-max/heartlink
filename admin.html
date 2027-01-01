@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#21183D">
+  <title>HeartLink Admin</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin-body">
+<header class="admin-header">
+  <a class="brand" href="index.html">Heart<span>Link</span></a>
+  <div>
+    <span>Administration</span>
+    <button class="btn secondary" id="adminLogout">Logout</button>
+  </div>
+</header>
+<main class="admin-container">
+  <section class="admin-welcome">
+    <div>
+      <p class="eyebrow">CONTROL PANEL</p>
+      <h1>Dashboard Overview</h1>
+      <p>Manage HeartLink platform activity.</p>
+    </div>
+  </section>
+  <section class="stats-grid">
+    <article class="stat-card">
+      <p>Total Members</p>
+      <h2 id="totalMembers">—</h2>
+    </article>
+    <article class="stat-card">
+      <p>Premium Members</p>
+      <h2 id="premiumMembers">—</h2>
+    </article>
+    <article class="stat-card">
+      <p>Pro Members</p>
+      <h2 id="proMembers">—</h2>
+    </article>
+    <article class="stat-card">
+      <p>Pending Payments</p>
+      <h2 id="pendingPayments">—</h2>
+    </article>
+  </section>
+  <section class="admin-section">
+    <h2>Platform Management</h2>
+    <div class="admin-grid">
+      <button class="admin-card" data-section="members">
+        <span>👥</span>
+        <strong>Members</strong>
+        <small>View and manage accounts</small>
+      </button>
+      <button class="admin-card" data-section="memberships">
+        <span>💎</span>
+        <strong>Memberships</strong>
+        <small>Manage membership records</small>
+      </button>
+      <button class="admin-card" data-section="payments">
+        <span>💳</span>
+        <strong>Payments</strong>
+        <small>Review payment requests</small>
+      </button>
+      <button class="admin-card" data-section="reports">
+        <span>🚩</span>
+        <strong>Reports</strong>
+        <small>Review community reports</small>
+      </button>
+      <button class="admin-card" data-section="blocked">
+        <span>🛡️</span>
+        <strong>Blocked Accounts</strong>
+        <small>Review moderation actions</small>
+      </button>
+      <button class="admin-card" data-section="support">
+        <span>📞</span>
+        <strong>Support</strong>
+        <small>Support contact information</small>
+      </button>
+    </div>
+  </section>
+  <section class="admin-section">
+    <h2>Membership Revenue</h2>
+    <div class="chart-card">
+      <canvas id="revenueChart" aria-label="Membership revenue chart"></canvas>
+    </div>
+    <p class="small-note">
+      Revenue chart will display verified database records after backend connection.
+    </p>
+  </section>
+  <section class="admin-section">
+    <h2>Management Workspace</h2>
+    <div class="admin-workspace" id="adminWorkspace">
+      <p>Select a management section above.</p>
+    </div>
+  </section>
+  <section class="admin-section">
+    <h2>Platform Settings</h2>
+    <div class="admin-card settings-card">
+      <p><strong>Platform:</strong> HeartLink</p>
+      <p><strong>Support:</strong> 0714562509 (WhatsApp)</p>
+      <p><strong>Premium:</strong> $1.00/month</p>
+      <p><strong>Pro:</strong> $1.99/month</p>
+      <p><strong>Backend:</strong> Pending configuration</p>
+    </div>
+  </section>
+</main>
+<footer class="admin-footer">
+  <p>HeartLink Administration © 2027</p>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
