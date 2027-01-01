@@ -1,126 +1,140 @@
-// ======================================
-// HEARTLINK ADMIN APPLICATION
-// ======================================
 
-// Backend will be connected in Stage 2.
-// Never display invented member or payment statistics.
+import { supabase } from "./supabase.js";
 
-const workspace = document.getElementById("adminWorkspace");
+const adminWorkspace = document.getElementById("adminWorkspace");
+const logoutButton = document.getElementById("adminLogout");
+const revenueCanvas = document.getElementById("revenueChart");
 
-const adminSections = {
-  members: {
-    title: "Member Management",
-    description: "Member records will appear here after secure database connection."
-  },
+const totalMembers = document.getElementById("totalMembers");
+const premiumMembers = document.getElementById("premiumMembers");
+const proMembers = document.getElementById("proMembers");
+const pendingPayments = document.getElementById("pendingPayments");
 
-  memberships: {
-    title: "Membership Management",
-    description: "Verified Free, Premium and Pro membership records will appear here."
-  },
+let currentAdmin = null;
+let revenueChart = null;
 
-  payments: {
-    title: "Payment Management",
-    description: "EcoCash payment requests and verification records will appear here."
-  },
+const SUPPORT_NUMBER = "263714562509";
 
-  reports: {
-    title: "Community Reports",
-    description: "Reported content and accounts will appear here for authorised review."
-  },
+function showMessage(message) {
+  if (adminWorkspace) {
+    adminWorkspace.replaceChildren();
 
-  blocked: {
-    title: "Blocked Accounts",
-    description: "Moderation records will appear here for authorised administrators."
-  },
+    const paragraph = document.createElement("p");
+    paragraph.textContent = message;
 
-  support: {
-    title: "Support Management",
-    description: "Official HeartLink support contact: 0714562509 (WhatsApp)."
+    adminWorkspace.appendChild(paragraph);
   }
-};
+}
 
-// ======================================
-// ADMIN NAVIGATION
-// ======================================
+function makeElement(tag, content) {
+  const element = document.createElement(tag);
+  element.textContent = content ?? "";
+  return element;
+}
 
-document.querySelectorAll("[data-section]").forEach(button => {
+async function checkAdminAccess() {
+  const { data, error } = await supabase.auth.getUser();
 
-  button.addEventListener("click", () => {
-
-    const sectionName = button.dataset.section;
-    const section = adminSections[sectionName];
-
-    if (!section) return;
-
-    workspace.replaceChildren();
-
-    const heading = document.createElement("h3");
-    heading.textContent = section.title;
-
-    const description = document.createElement("p");
-    description.textContent = section.description;
-
-    const status = document.createElement("p");
-    status.textContent = "Status: Awaiting secure backend connection.";
-
-    status.className = "small-note";
-
-    workspace.append(heading, description, status);
-
-  });
-
-});
-
-// ======================================
-// DASHBOARD STATISTICS
-// ======================================
-
-const statistics = [
-  "totalMembers",
-  "premiumMembers",
-  "proMembers",
-  "pendingPayments"
-];
-
-statistics.forEach(id => {
-  const element = document.getElementById(id);
-
-  if (element) {
-    element.textContent = "—";
+  if (error || !data.user) {
+    window.location.href = "index.html";
+    return false;
   }
-});
 
-// ======================================
-// REVENUE CHART
-// ======================================
+  currentAdmin = data.user;
 
-const chartCanvas = document.getElementById("revenueChart");
+  const { data: role, error: roleError } = await supabase
+    .from("admin_roles")
+    .select("*")
+    .eq("user_id", currentAdmin.id)
+    .maybeSingle();
 
-if (chartCanvas && typeof Chart !== "undefined") {
+  if (roleError || !role) {
+    showMessage("Access denied. This account is not authorised as an administrator.");
+    return false;
+  }
 
-  new Chart(chartCanvas, {
+  return true;
+}
+
+async function getCount(table, filters = []) {
+  let query = supabase
+    .from(table)
+    .select("*", { count: "exact", head: true });
+
+  for (const filter of filters) {
+    query = query.eq(filter.column, filter.value);
+  }
+
+  const { count, error } = await query;
+
+  if (error) {
+    return null;
+  }
+
+  return count ?? 0;
+}
+
+async function loadDashboard() {
+  if (totalMembers) {
+    totalMembers.textContent =
+      (await getCount("profiles")) ?? "Unavailable";
+  }
+
+  if (premiumMembers) {
+    premiumMembers.textContent =
+      (await getCount("memberships", [
+        { column: "plan", value: "Premium" },
+        { column: "status", value: "active" }
+      ])) ?? "Unavailable";
+  }
+
+  if (proMembers) {
+    proMembers.textContent =
+      (await getCount("memberships", [
+        { column: "plan", value: "Pro" },
+        { column: "status", value: "active" }
+      ])) ?? "Unavailable";
+  }
+
+  if (pendingPayments) {
+    pendingPayments.textContent =
+      (await getCount("payment_requests", [
+        { column: "status", value: "pending" }
+      ])) ?? "Unavailable";
+  }
+
+  renderRevenueChart();
+}
+
+function renderRevenueChart() {
+  if (!revenueCanvas || typeof Chart === "undefined") {
+    return;
+  }
+
+  if (revenueChart) {
+    revenueChart.destroy();
+  }
+
+  revenueChart = new Chart(revenueCanvas, {
     type: "line",
-
     data: {
       labels: [],
       datasets: [{
-        label: "Verified membership revenue",
+        label: "Verified revenue",
         data: [],
         borderWidth: 2,
         tension: 0.3
       }]
     },
-
     options: {
       responsive: true,
       maintainAspectRatio: false,
-
       plugins: {
-        legend: {
-          display: true
+        title: {
+          display: true,
+          text: "Revenue chart — awaiting verified payment data"
         }
       },
-
       scales: {
         y: {
           beginAtZero: true
@@ -128,31 +142,129 @@ if (chartCanvas && typeof Chart !== "undefined") {
       }
     }
   });
-
 }
 
-// ======================================
-// ADMIN LOGOUT
-// ======================================
+async function loadSection(section) {
+  if (!adminWorkspace) return;
 
-const logoutButton = document.getElementById("adminLogout");
+  showMessage("Loading " + section + "...");
 
-if (logoutButton) {
+  const tables = {
+    members: "profiles",
+    memberships: "memberships",
+    payments: "payment_requests",
+    reports: "reports",
+    blocked: "blocks"
+  };
 
-  logoutButton.addEventListener("click", () => {
-
-    alert(
-      "Secure administrator login will be enabled in Stage 2 and Stage 3."
+  if (section === "support") {
+    adminWorkspace.replaceChildren(
+      makeElement("h2", "HeartLink Support"),
+      makeElement("p", "Official support contact: 0714562509")
     );
 
+    const link = document.createElement("a");
+    link.href = `https://wa.me/${SUPPORT_NUMBER}`;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Open WhatsApp Support";
+
+    adminWorkspace.appendChild(link);
+    return;
+  }
+
+  const table = tables[section];
+
+  if (!table) {
+    showMessage("Section not found.");
+    return;
+  }
+
+  const { data, error } = await supabase
+    .from(table)
+    .select("*")
+    .limit(50);
+
+  if (error) {
+    showMessage(
+      "Unable to load " + section +
+      ". Check the database permissions and table structure."
+    );
+    return;
+  }
+
+  adminWorkspace.replaceChildren();
+
+  adminWorkspace.appendChild(
+    makeElement("h2", section.charAt(0).toUpperCase() + section.slice(1))
+  );
+
+  if (!data || data.length === 0) {
+    adminWorkspace.appendChild(
+      makeElement("p", "No records available.")
+    );
+    return;
+  }
+
+  const list = document.createElement("div");
+
+  data.forEach((record) => {
+    const card = document.createElement("article");
+    card.className = "plan";
+
+    const safeFields = {
+      members: ["display_name", "created_at"],
+      memberships: ["plan", "status", "created_at"],
+      payments: ["status", "amount", "created_at"],
+      reports: ["status", "reason", "created_at"],
+      blocked: ["created_at", "status"]
+    };
+
+    for (const field of safeFields[section]) {
+      if (record[field] !== undefined && record[field] !== null) {
+        card.appendChild(
+          makeElement("p", `${field}: ${record[field]}`)
+        );
+      }
+    }
+
+    list.appendChild(card);
   });
 
+  adminWorkspace.appendChild(list);
+
+  adminWorkspace.appendChild(
+    makeElement("p", "Showing up to 50 records.")
+  );
 }
 
-// ======================================
-// APPLICATION STATUS
-// ======================================
+document.querySelectorAll("[data-section]").forEach((button) => {
+  button.addEventListener("click", () => {
+    loadSection(button.dataset.section);
+  });
+});
 
-console.log("HeartLink administration interface loaded.");
-console.log("Administrator authentication: pending.");
-console.log("Database connection: pending.");
+if (logoutButton) {
+  logoutButton.addEventListener("click", async () => {
+    const { error } = await supabase.auth.signOut();
+
+    if (error) {
+      alert("Logout failed. Please try again.");
+      return;
+    }
+
+    window.location.href = "index.html";
+  });
+}
+
+async function startAdminDashboard() {
+  showMessage("Checking administrator access...");
+
+  const authorised = await checkAdminAccess();
+
+  if (!authorised) return;
+
+  await loadDashboard();
+}
+
+startAdminDashboard();
