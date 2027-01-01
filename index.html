@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#21183D">
+<title>HeartLink — Connecting People</title>
+<meta name="description" content="Discover friendships and communities with HeartLink Zimbabwe.">
+<style>
+:root{--purple:#7547E8;--dark:#21183D;--coral:#FF526D;--bg:#F8F6FC;--ink:#302942;--muted:#777185}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:var(--ink);line-height:1.6}
+header{display:flex;align-items:center;justify-content:space-between;padding:15px 7%;border-bottom:1px solid #eeeaf5;background:#fff;position:sticky;top:0;z-index:5}
+.brand{font-size:23px;font-weight:800;color:var(--dark);text-decoration:none}
+.brand span{color:var(--coral)}nav{display:flex;gap:20px;align-items:center}nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.btn{display:inline-block;border:0;border-radius:10px;padding:12px 19px;font-weight:700;text-decoration:none;cursor:pointer;font-size:14px}
+.primary{background:var(--purple);color:white}.outline{border:1px solid #ded4f5;color:var(--purple);background:white}
+.hero{background:linear-gradient(135deg,#21183D,#49317C);color:white;text-align:center;padding:82px 7%}
+.hero .eyebrow{letter-spacing:2px;color:#e2d5ff;font-size:12px;font-weight:700}
+h1{font-size:clamp(38px,7vw,62px);line-height:1.12;margin:17px 0}
+h1 span{color:#ff8294}.hero p{max-width:620px;margin:0 auto 25px;color:#e3ddef}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+section{padding:65px 7%}.heading{text-align:center;max-width:680px;margin:0 auto 35px}
+.heading h2{font-size:32px;color:var(--dark);margin:0 0 8px}.heading p,.muted{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:24px;border:1px solid #eee9f6;border-radius:17px;background:#fff}
+.feature{background:var(--bg)}.feature .card{background:#fff}
+.icon{font-size:28px}.card h3{margin:8px 0;color:var(--dark)}
+.pricing{background:#f8f6fc}.price{font-size:38px;font-weight:800;color:var(--purple);margin:8px 0}
+.price small{font-size:14px;color:var(--muted);font-weight:400}
+.plan{display:flex;flex-direction:column}.plan ul{padding-left:20px;color:var(--muted);font-size:14px;flex:1}
+.plan .btn{width:100%;text-align:center;margin-top:12px}.plan.pro{border:2px solid var(--purple)}
+.tag{display:inline-block;padding:4px 9px;border-radius:20px;background:#eee7ff;color:#6134ce;font-size:11px;font-weight:700}
+.notice{font-size:13px;color:var(--muted);text-align:center;margin:22px auto 0;max-width:760px}
+.support{background:var(--dark);color:white;text-align:center}.support h2{font-size:30px;margin:0 0 8px}.support p{color:#d5cbe6}
+.support-card{max-width:560px;margin:25px auto 0;padding:24px;border:1px solid #51466a;border-radius:16px}
+.support-number{font-size:25px;font-weight:800;letter-spacing:1px;margin:10px 0}
+footer{background:#18112d;color:white;text-align:center;padding:30px 7%;font-size:13px}footer p{color:#beb2d3}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:10;align-items:center;justify-content:center;padding:18px}
+.modal-box{max-width:420px;background:white;border-radius:17px;padding:25px;width:100%}
+.modal-box h3{margin-top:0;color:var(--dark)}.modal-box p{color:var(--muted);font-size:14px}
+.close{float:right;border:0;background:none;font-size:22px;cursor:pointer}
+@media(max-width:760px){nav a:not(.nav-cta){display:none}.grid{grid-template-columns:1fr}section{padding:52px 6%}.hero{padding:68px 6%}.heading h2{font-size:27px}}
+</style>
+</head>
+<body>
+<header>
+  <a class="brand" href="#">Heart<span>Link</span></a>
+  <nav>
+    <a href="#about">About</a><a href="#features">Features</a><a href="#plans">Plans</a><a href="#support">Support</a>
+    <a class="btn primary nav-cta" href="#plans">View plans</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="eyebrow">ZIMBABWE · FRIENDSHIP · COMMUNITY</div>
+  <h1>Real connections.<br><span>Meaningful friendships.</span></h1>
+  <p>Discover people who share your interests, build friendships and find your community with HeartLink.</p>
+  <div class="actions"><a class="btn primary" href="#features">Explore HeartLink</a><a class="btn outline" href="#plans">Membership plans</a></div>
+</section>
+
+<section id="about">
+  <div class="heading"><h2>Welcome to HeartLink</h2><p>A friendship-focused social platform being built to help people connect through shared interests and positive communities.</p></div>
+</section>
+
+<section class="feature" id="features">
+  <div class="heading"><h2>Connect in your own way</h2><p>Useful tools for discovering people and building respectful friendships.</p></div>
+  <div class="grid">
+    <article class="card"><div class="icon">👥</div><h3>Discover people</h3><p class="muted">Explore community members and shared interests.</p></article>
+    <article class="card"><div class="icon">💬</div><h3>Private messaging</h3><p class="muted">Communicate within HeartLink without publishing your phone number.</p></article>
+    <article class="card"><div class="icon">🛡️</div><h3>Safety controls</h3><p class="muted">Blocking, reporting and essential privacy controls stay free.</p></article>
+  </div>
+</section>
+
+<section class="pricing" id="plans">
+  <div class="heading"><h2>Choose your membership</h2><p>Monthly plans for extra features. All prices are in US dollars.</p></div>
+  <div class="grid">
+    <article class="card plan">
+      <h3>Free</h3><div class="price">$0 <small>/ month</small></div>
+      <ul><li>Create a profile</li><li>Discover people</li><li>Limited messaging</li><li>Block and report users</li><li>Privacy and safety controls</li></ul>
+      <button class="btn outline" type="button" onclick="showPlan('Free')">Current free option</button>
+    </article>
+    <article class="card plan">
+      <span class="tag">PREMIUM</span><h3>Premium</h3><div class="price">$1.00 <small>/ month</small></div>
+      <ul><li>More messaging access</li><li>Extra profile themes</li><li>Additional customisation</li><li>30-day membership</li></ul>
+      <button class="btn primary" type="button" onclick="showPayment('Premium','$1.00')">Continue with EcoCash</button>
+    </article>
+    <article class="card plan pro">
+      <span class="tag">TOP PLAN</span><h3>Pro</h3><div class="price">$1.99 <small>/ month</small></div>
+      <ul><li>Unlimited messaging, subject to safety rules</li><li>Additional profile features</li><li>Enhanced customisation</li><li>30-day membership</li></ul>
+      <button class="btn primary" type="button" onclick="showPayment('Pro','$1.99')">Continue with EcoCash</button>
+    </article>
+  </div>
+  <p class="notice">Membership features are proposed and will activate only after secure payment verification is implemented. Blocking, reporting and core privacy protections are always free. Paid features should only be offered where permitted by the member's age and applicable rules.</p>
+</section>
+
+<section id="support" class="support">
+  <h2>We're here to help.</h2>
+  <p>Contact HeartLink support for account, membership or technical questions.</p>
+  <div class="support-card">
+    <div>Official WhatsApp support</div>
+    <div class="support-number">0714562509</div>
+    <a class="btn primary" href="https://wa.me/263714562509?text=Hello%20HeartLink%20Support" target="_blank" rel="noopener">Chat with support</a>
+    <p style="font-size:12px;margin:16px 0 0">Never share your EcoCash PIN or one-time password with anyone, including support.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <strong>HeartLink</strong>
+  <p>Connecting People. Building Friendships.</p>
+  <p>Zimbabwe · 2027</p>
+  <p>© 2027 HeartLink. All rights reserved.</p>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal-box">
+    <button class="close" onclick="closeModal()" aria-label="Close">&times;</button>
+    <h3 id="modalTitle">EcoCash payment</h3>
+    <p id="modalText"></p>
+    <p><strong>Payment status:</strong> Not available yet</p>
+    <p>EcoCash merchant details and secure transaction verification must be configured before payments can be accepted. Do not send money to an unverified number.</p>
+    <button class="btn primary" onclick="closeModal()">Close</button>
+  </div>
+</div>
+<script>
+function showPayment(plan,price){
+  document.getElementById('modalTitle').textContent=plan+' membership';
+  document.getElementById('modalText').textContent='Selected plan: '+plan+' — '+price+' for 30 days.';
+  document.getElementById('modal').style.display='flex';
+}
+function showPlan(plan){
+  document.getElementById('modalTitle').textContent=plan+' membership';
+  document.getElementById('modalText').textContent='You can explore HeartLink with the free membership.';
+  document.getElementById('modal').style.display='flex';
+}
+function closeModal(){document.getElementById('modal').style.display='none'}
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')closeModal()});
+</script>
+</body>
+</html>
