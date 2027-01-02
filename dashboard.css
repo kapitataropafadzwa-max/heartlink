@@ -1,0 +1,288 @@
+
+:root {
+  --purple: #7547E8;
+  --coral: #FF526D;
+  --dark: #21183D;
+  --background: #F7F5FC;
+  --text: #29243A;
+  --muted: #777187;
+  --border: #E9E4F2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-width: 320px;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+.dashboard-header {
+  min-height: 75px;
+  padding: 12px 7%;
+  background: var(--dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: white;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.brand img {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+}
+
+#logoutButton {
+  padding: 10px 20px;
+  border: 1px solid white;
+  border-radius: 8px;
+  color: white;
+  background: transparent;
+}
+
+#logoutButton:hover {
+  background: var(--coral);
+  border-color: var(--coral);
+}
+
+.dashboard-container {
+  width: 100%;
+  max-width: 1150px;
+  margin: auto;
+  padding: 45px 25px 65px;
+}
+
+.welcome-section {
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  color: var(--purple);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.welcome-section h1 {
+  color: var(--dark);
+  font-size: clamp(30px, 5vw, 43px);
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+
+.welcome-section p:last-child {
+  color: var(--muted);
+}
+
+.account-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 25px;
+  margin-bottom: 45px;
+  box-shadow: 0 8px 25px rgba(33, 24, 61, .05);
+}
+
+.avatar {
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--purple);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.account-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.account-details h2 {
+  color: var(--dark);
+  font-size: 20px;
+}
+
+.account-details p {
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.account-status {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #E9F8EF;
+  color: #21834A;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.edit-button {
+  padding: 10px 17px;
+  border-radius: 8px;
+  background: var(--purple);
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.dashboard-section h2 {
+  color: var(--dark);
+  font-size: 25px;
+  margin-bottom: 5px;
+}
+
+.section-description {
+  color: var(--muted);
+  margin-bottom: 22px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.dashboard-card {
+  display: block;
+  padding: 25px;
+  min-height: 190px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.dashboard-card:not(.coming-soon):hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(33, 24, 61, .09);
+}
+
+.card-icon {
+  font-size: 29px;
+  margin-bottom: 12px;
+}
+
+.dashboard-card h3 {
+  color: var(--dark);
+  font-size: 19px;
+  margin-bottom: 7px;
+}
+
+.dashboard-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.dashboard-card span {
+  color: var(--purple);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.coming-soon {
+  background: #FAF9FC;
+  opacity: .8;
+}
+
+.coming-soon span {
+  color: var(--muted);
+}
+
+#dashboardMessage {
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.dashboard-footer {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+  font-size: 13px;
+}
+
+.dashboard-footer p {
+  color: #C9C0DA;
+}
+
+@media (max-width: 650px) {
+  .dashboard-header {
+    padding: 12px 5%;
+  }
+
+  .brand {
+    font-size: 20px;
+  }
+
+  .brand img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .dashboard-container {
+    padding: 35px 18px 50px;
+  }
+
+  .account-card {
+    flex-wrap: wrap;
+    padding: 18px;
+    gap: 13px;
+  }
+
+  .account-details {
+    width: calc(100% - 80px);
+  }
+
+  .edit-button {
+    width: 100%;
+    text-align: center;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .dashboard-card {
+    min-height: 165px;
+  }
+}
