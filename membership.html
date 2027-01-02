@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore HeartLink membership plans.">
+  <title>Membership | HeartLink</title>
+  <link rel="stylesheet" href="membership.css">
+</head>
+<body>
+
+<header class="membership-header">
+  <a href="dashboard.html" class="brand">HeartLink</a>
+
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="community.html">Community</a>
+    <a href="connections.html">Connections</a>
+    <a href="profile.html">My Profile</a>
+    <button id="logoutButton" type="button">Logout</button>
+  </nav>
+</header>
+
+<main class="membership-container">
+
+  <section class="membership-hero">
+    <span class="eyebrow">HEARTLINK MEMBERSHIP</span>
+    <h1>Choose your HeartLink experience</h1>
+    <p>Find the membership plan that suits your community experience.</p>
+  </section>
+
+  <section class="membership-grid">
+
+    <article class="plan-card">
+      <h2>Free</h2>
+      <p class="plan-description">A simple way to join HeartLink.</p>
+
+      <div class="plan-price">
+        <span class="currency">$</span>0
+        <small>/ month</small>
+      </div>
+
+      <ul>
+        <li>✓ Create your profile</li>
+        <li>✓ Explore the community</li>
+        <li>✓ Manage your account</li>
+        <li>✓ Access basic features</li>
+      </ul>
+
+      <button class="plan-button current-plan" disabled>
+        Free Plan
+      </button>
+    </article>
+
+    <article class="plan-card premium-card">
+      <span class="plan-label">PREMIUM</span>
+      <h2>Premium</h2>
+      <p class="plan-description">More ways to enjoy HeartLink.</p>
+
+      <div class="plan-price">
+        <span class="currency">$</span>1
+        <small>/ month</small>
+      </div>
+
+      <ul>
+        <li>✓ Everything in Free</li>
+        <li>✓ Premium membership badge</li>
+        <li>✓ Additional profile features</li>
+        <li>✓ Priority support</li>
+      </ul>
+
+      <button class="plan-button select-plan" data-plan="Premium">
+        Select Premium
+      </button>
+    </article>
+
+    <article class="plan-card pro-card">
+      <span class="plan-label">PRO</span>
+      <h2>Pro</h2>
+      <p class="plan-description">The enhanced HeartLink experience.</p>
+
+      <div class="plan-price">
+        <span class="currency">$</span>1.99
+        <small>/ month</small>
+      </div>
+
+      <ul>
+        <li>✓ Everything in Premium</li>
+        <li>✓ Pro membership badge</li>
+        <li>✓ Advanced profile options</li>
+        <li>✓ Enhanced account support</li>
+      </ul>
+
+      <button class="plan-button select-plan" data-plan="Pro">
+        Select Pro
+      </button>
+    </article>
+
+  </section>
+
+  <section class="membership-note">
+    <h2>Membership information</h2>
+    <p>
+      Paid membership features and payment verification will be activated
+      after the secure backend is completed. Selecting a plan does not
+      charge you or activate a subscription.
+    </p>
+  </section>
+
+  <p id="membershipMessage" class="membership-message"></p>
+
+</main>
+
+<script type="module" src="membership.js"></script>
+</body>
+</html>
