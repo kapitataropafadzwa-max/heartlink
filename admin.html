@@ -1,112 +1,139 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#21183D">
-  <title>HeartLink Admin</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="HeartLink administration dashboard.">
+  <title>Admin Dashboard | HeartLink</title>
   <link rel="stylesheet" href="admin.css">
 </head>
-<body class="admin-body">
+<body>
+
 <header class="admin-header">
-  <a class="brand" href="index.html">Heart<span>Link</span></a>
-  <div>
-    <span>Administration</span>
-    <button class="btn secondary" id="adminLogout">Logout</button>
-  </div>
+  <a href="dashboard.html" class="brand">HeartLink <span>Admin</span></a>
+
+  <nav>
+    <a href="dashboard.html">Website</a>
+    <button id="adminLogout" type="button">Logout</button>
+  </nav>
 </header>
+
 <main class="admin-container">
+
   <section class="admin-welcome">
     <div>
-      <p class="eyebrow">CONTROL PANEL</p>
-      <h1>Dashboard Overview</h1>
-      <p>Manage HeartLink platform activity.</p>
+      <span class="eyebrow">ADMINISTRATION</span>
+      <h1>Admin Dashboard</h1>
+      <p>Manage and monitor the HeartLink platform.</p>
     </div>
+    <div class="admin-avatar">A</div>
   </section>
+
+  <section class="admin-warning">
+    <strong>Administrator access is not yet enabled.</strong>
+    <p>This dashboard is a frontend preview. Secure administrator permissions will be configured in the backend phase.</p>
+  </section>
+
   <section class="stats-grid">
+
     <article class="stat-card">
-      <p>Total Members</p>
-      <h2 id="totalMembers">—</h2>
+      <span>Total Members</span>
+      <strong id="totalMembers">—</strong>
+      <small>Registered accounts</small>
     </article>
+
     <article class="stat-card">
-      <p>Premium Members</p>
-      <h2 id="premiumMembers">—</h2>
+      <span>Active Members</span>
+      <strong id="activeMembers">—</strong>
+      <small>Account activity</small>
     </article>
+
     <article class="stat-card">
-      <p>Pro Members</p>
-      <h2 id="proMembers">—</h2>
+      <span>Pending Reports</span>
+      <strong id="pendingReports">—</strong>
+      <small>Awaiting review</small>
     </article>
+
     <article class="stat-card">
-      <p>Pending Payments</p>
-      <h2 id="pendingPayments">—</h2>
+      <span>Payment Requests</span>
+      <strong id="paymentRequests">—</strong>
+      <small>Awaiting verification</small>
     </article>
+
   </section>
+
   <section class="admin-section">
-    <h2>Platform Management</h2>
-    <div class="admin-grid">
-      <button class="admin-card" data-section="members">
-        <span>👥</span>
-        <strong>Members</strong>
-        <small>View and manage accounts</small>
-      </button>
-      <button class="admin-card" data-section="memberships">
-        <span>💎</span>
-        <strong>Memberships</strong>
-        <small>Manage membership records</small>
-      </button>
-      <button class="admin-card" data-section="payments">
-        <span>💳</span>
-        <strong>Payments</strong>
-        <small>Review payment requests</small>
-      </button>
-      <button class="admin-card" data-section="reports">
-        <span>🚩</span>
-        <strong>Reports</strong>
-        <small>Review community reports</small>
-      </button>
-      <button class="admin-card" data-section="blocked">
-        <span>🛡️</span>
-        <strong>Blocked Accounts</strong>
-        <small>Review moderation actions</small>
-      </button>
-      <button class="admin-card" data-section="support">
-        <span>📞</span>
-        <strong>Support</strong>
-        <small>Support contact information</small>
-      </button>
+    <div class="section-heading">
+      <h2>Platform Management</h2>
+      <p>Administration tools</p>
+    </div>
+
+    <div class="management-grid">
+
+      <a href="#" class="management-card">
+        <span class="management-icon">♙</span>
+        <h3>Members</h3>
+        <p>Review member accounts and profiles.</p>
+        <span class="management-link">Coming soon →</span>
+      </a>
+
+      <a href="#" class="management-card">
+        <span class="management-icon">♡</span>
+        <h3>Community</h3>
+        <p>Manage community visibility and moderation.</p>
+        <span class="management-link">Coming soon →</span>
+      </a>
+
+      <a href="#" class="management-card">
+        <span class="management-icon">⚑</span>
+        <h3>Reports</h3>
+        <p>Review safety reports and complaints.</p>
+        <span class="management-link">Coming soon →</span>
+      </a>
+
+      <a href="#" class="management-card">
+        <span class="management-icon">$</span>
+        <h3>Payments</h3>
+        <p>Review membership payment requests.</p>
+        <span class="management-link">Coming soon →</span>
+      </a>
+
+      <a href="#" class="management-card">
+        <span class="management-icon">★</span>
+        <h3>Memberships</h3>
+        <p>Manage membership plans and subscriptions.</p>
+        <span class="management-link">Coming soon →</span>
+      </a>
+
+      <a href="#" class="management-card">
+        <span class="management-icon">⚙</span>
+        <h3>Platform Settings</h3>
+        <p>Manage platform configuration.</p>
+        <span class="management-link">Coming soon →</span>
+      </a>
+
     </div>
   </section>
-  <section class="admin-section">
-    <h2>Membership Revenue</h2>
-    <div class="chart-card">
-      <canvas id="revenueChart" aria-label="Membership revenue chart"></canvas>
+
+  <section class="admin-section activity-section">
+    <div class="section-heading">
+      <h2>Recent Activity</h2>
+      <p>Platform activity overview</p>
     </div>
-    <p class="small-note">
-      Revenue chart will display verified database records after backend connection.
-    </p>
-  </section>
-  <section class="admin-section">
-    <h2>Management Workspace</h2>
-    <div class="admin-workspace" id="adminWorkspace">
-      <p>Select a management section above.</p>
-    </div>
-  </section>
-  <section class="admin-section">
-    <h2>Platform Settings</h2>
-    <div class="admin-card settings-card">
-      <p><strong>Platform:</strong> HeartLink</p>
-      <p><strong>Support:</strong> 0714562509 (WhatsApp)</p>
-      <p><strong>Premium:</strong> $1.00/month</p>
-      <p><strong>Pro:</strong> $1.99/month</p>
-      <p><strong>Backend:</strong> Pending configuration</p>
+
+    <div id="activityList" class="activity-list">
+      <div class="activity-empty">
+        <h3>No activity available</h3>
+        <p>Activity records will appear after backend integration.</p>
+      </div>
     </div>
   </section>
+
+  <p id="adminMessage" class="admin-message"></p>
+
 </main>
-<footer class="admin-footer">
-  <p>HeartLink Administration © 2027</p>
-</footer>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="admin.js"></script>
+
+<script type="module" src="admin.js"></script>
 </body>
 </html>
