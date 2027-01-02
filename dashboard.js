@@ -1,24 +1,19 @@
 
 import { supabase } from "./supabase.js";
 
-// Dashboard elements
-const userName = document.getElementById("userName");
-const profileName = document.getElementById("profileName");
-const userEmail = document.getElementById("userEmail");
-const userInitial = document.getElementById("userInitial");
+// Main elements
 const dashboardMessage = document.getElementById("dashboardMessage");
 const logoutButton = document.getElementById("logoutButton");
 
-// Profile section elements
 const profileDisplayName = document.getElementById("profileDisplayName");
 const profileEmail = document.getElementById("profileEmail");
 const profileInitial = document.getElementById("profileInitial");
 
-// Navigation elements
+// Navigation
 const navItems = document.querySelectorAll(".nav-item");
 const dashboardViews = document.querySelectorAll(".dashboard-view");
 
-// Switch dashboard sections
+// Switch dashboard screens
 function showView(viewId) {
   dashboardViews.forEach((view) => {
     view.classList.toggle("active", view.id === viewId);
@@ -30,17 +25,52 @@ function showView(viewId) {
       item.dataset.view === viewId
     );
   });
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-// Bottom navigation clicks
+// Bottom navigation
 navItems.forEach((item) => {
   item.addEventListener("click", () => {
-    const viewId = item.dataset.view;
-    showView(viewId);
+    showView(item.dataset.view);
   });
 });
 
-// Load logged-in user and profile
+// Other buttons that open dashboard sections
+document.querySelectorAll("[data-open-view]").forEach((button) => {
+  button.addEventListener("click", () => {
+    showView(button.dataset.openView);
+  });
+});
+
+// Chat filters
+const filterButtons = document.querySelectorAll(".filter-button");
+
+filterButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    filterButtons.forEach((filter) => {
+      filter.classList.remove("active");
+    });
+
+    button.classList.add("active");
+  });
+});
+
+// Search conversations
+const chatSearch = document.getElementById("chatSearch");
+
+if (chatSearch) {
+  chatSearch.addEventListener("input", () => {
+    const searchText = chatSearch.value.toLowerCase();
+
+    document.querySelectorAll(".conversation-row").forEach((row) => {
+      const matches = row.textContent.toLowerCase().includes(searchText);
+      row.style.display = matches ? "" : "none";
+    });
+  });
+}
+
+// Load account information
 async function loadDashboard() {
   dashboardMessage.textContent = "Loading your account...";
 
@@ -73,27 +103,19 @@ async function loadDashboard() {
     const email = user.email || "Email unavailable";
     const initial = name.charAt(0).toUpperCase();
 
-    // Main account information
-    userName.textContent = name;
-    profileName.textContent = name;
-    userEmail.textContent = email;
-    userInitial.textContent = initial;
-
-    // Profile section information
     profileDisplayName.textContent = name;
     profileEmail.textContent = email;
     profileInitial.textContent = initial;
 
-    dashboardMessage.textContent = "Your dashboard is ready.";
+    dashboardMessage.textContent = "";
 
-    // Open Chats by default
     showView("chatsView");
 
   } catch (error) {
     console.error("Dashboard error:", error);
 
     dashboardMessage.textContent =
-      "Unable to load your dashboard. Please refresh.";
+      "Unable to load your account. Please refresh.";
   }
 }
 
@@ -118,10 +140,10 @@ logoutButton.addEventListener("click", async () => {
       "Logout failed. Please try again.";
 
     logoutButton.disabled = false;
-    logoutButton.textContent = "Logout";
+    logoutButton.textContent = "Log out";
   }
 });
 
-// Start dashboard
+// Start
 loadDashboard();
 
