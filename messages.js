@@ -1,61 +1,100 @@
 
 import { supabase } from "./supabase.js";
 
-const messageStatus = document.getElementById("messageStatus");
-const messageForm = document.getElementById("messageForm");
-const messageInput = document.getElementById("messageInput");
-const messagesList = document.getElementById("messagesList");
+const conversationSearch = document.getElementById("conversationSearch");
+const conversationList = document.getElementById("conversationList");
+const conversationEmpty = document.getElementById("conversationEmpty");
+const chatPlaceholder = document.getElementById("chatPlaceholder");
+const chatWindow = document.getElementById("chatWindow");
+const messagesNotice = document.getElementById("messagesNotice");
 const logoutButton = document.getElementById("logoutButton");
 
-function showStatus(text) {
-  if (messageStatus) {
-    messageStatus.textContent = text;
-  }
+const messageForm = document.getElementById("messageForm");
+
+let conversations = [];
+
+function showNotice(message, isError = false) {
+  messagesNotice.textContent = message;
+  messagesNotice.style.color = isError ? "#d93025" : "#777187";
 }
 
-async function initialiseMessaging() {
-  showStatus("Checking your HeartLink account...");
+function renderConversations() {
+  const search = conversationSearch.value.trim().toLowerCase();
 
-  const { data, error } = await supabase.auth.getUser();
+  const filtered = conversations.filter(conversation => {
+    const name = (conversation.display_name || "").toLowerCase();
+    const username = (conversation.username || "").toLowerCase();
 
-  if (error || !data.user) {
-    window.location.href = "index.html";
-    return;
-  }
+    return name.includes(search) || username.includes(search);
+  });
 
-  showStatus(
-    "HeartLink messaging is being prepared. Secure connection and age-group checks must be completed before messaging is enabled."
-  );
+  conversationList.replaceChildren();
 
-  if (messageForm) {
-    messageForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      showStatus("Messaging is not enabled yet.");
-    });
-  }
+  conversationEmpty.hidden = filtered.length > 0;
 
-  if (messageInput) {
-    messageInput.disabled = true;
-    messageInput.placeholder = "Messaging is not available yet";
-  }
+  filtered.forEach(conversation => {
+    const item = document.createElement("div");
+    item.className = "conversation-item";
 
-  if (messagesList) {
-    messagesList.textContent =
-      "Your secure conversations will appear here when messaging launches.";
-  }
-}
+    const name = document.createElement("h3");
+    name.textContent = conversation.display_name || "HeartLink Member";
 
-if (logoutButton) {
-  logoutButton.addEventListener("click", async () => {
-    const { error } = await supabase.auth.signOut();
+    const username = document.createElement("p");
+    username.textContent = "@" + (conversation.username || "member");
 
-    if (error) {
-      showStatus("Could not log out. Please try again.");
-      return;
-    }
-
-    window.location.href = "index.html";
+    item.append(name, username);
+    conversationList.appendChild(item);
   });
 }
 
-initialiseMessaging();
+async function loadMessagesPage() {
+  showNotice("Checking your account...");
+
+  try {
+    const { data, error } = await supabase.auth.getUser();
+
+    if (error || !data.user) {
+      window.location.replace("index.html");
+      return;
+    }
+
+    if (!data.user.email_confirmed_at) {
+      showNotice("Please confirm your email before accessing messages.");
+      return;
+    }
+
+    showNotice(
+      "Your messaging interface is ready. Conversations will be activated after secure backend setup."
+    );
+
+    renderConversations();
+
+  } catch (error) {
+    console.error("Messages loading error:", error);
+    showNotice("Unable to load messages. Please refresh.", true);
+  }
+}
+
+conversationSearch.addEventListener("input", renderConversations);
+
+messageForm.addEventListener("submit", event => {
+  event.preventDefault();
+
+  showNotice("Messaging is not available yet.");
+});
+
+logoutButton.addEventListener("click", async () => {
+  logoutButton.disabled = true;
+
+  const { error } = await supabase.auth.signOut();
+
+  if (error) {
+    logoutButton.disabled = false;
+    showNotice("Logout failed: " + error.message, true);
+    return;
+  }
+
+  window.location.replace("index.html");
+});
+
+loadMessagesPage();
