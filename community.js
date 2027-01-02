@@ -41,8 +41,6 @@ function renderMembers(list) {
     const name = escapeHTML(member.display_name || "HeartLink Member");
     const user = escapeHTML(member.username || "member");
     const bio = escapeHTML(member.bio || "This member hasn't added a bio yet.");
-    const location = escapeHTML(member.location || "Location not added");
-    const interests = escapeHTML(member.interests || "Interests not added");
     const initial = escapeHTML(
       (member.display_name || "H").charAt(0).toUpperCase()
     );
@@ -53,14 +51,14 @@ function renderMembers(list) {
     card.innerHTML = `
       <div class="member-top">
         <div class="member-avatar">${initial}</div>
+
         <div class="member-identity">
           <h3>${name}</h3>
           <p>@${user}</p>
         </div>
       </div>
+
       <p class="member-bio">${bio}</p>
-      <p class="member-location">📍 ${location}</p>
-      <p class="member-interests">⭐ ${interests}</p>
     `;
 
     membersGrid.appendChild(card);
@@ -74,12 +72,14 @@ function filterMembers() {
   let filtered = members.filter(member => {
     const name = (member.display_name || "").toLowerCase();
     const username = (member.username || "").toLowerCase();
-    const memberInterests = (member.interests || "").toLowerCase();
 
-    return (
-      (name.includes(search) || username.includes(search)) &&
-      memberInterests.includes(interest)
-    );
+    const matchesSearch =
+      name.includes(search) || username.includes(search);
+
+    // Interests are not currently stored in the database.
+    const matchesInterest = interest === "";
+
+    return matchesSearch && matchesInterest;
   });
 
   if (memberFilter.value === "newest") {
@@ -107,7 +107,7 @@ async function loadCommunity() {
       return;
     }
 
-    showMessage("Loading approved community profiles...");
+    showMessage("Checking community eligibility...");
 
     const { data: eligible, error: eligibilityError } =
       await supabase.rpc("heartlink_user_is_eligible", {
@@ -123,9 +123,11 @@ async function loadCommunity() {
       return;
     }
 
+    showMessage("Loading visible community profiles...");
+
     const { data: profiles, error: profilesError } = await supabase
       .from("profiles")
-      .select("id, username, display_name, bio, location, interests, created_at, community_visible")
+      .select("id, username, display_name, bio, created_at, community_visible")
       .eq("community_visible", true)
       .neq("id", data.user.id)
       .order("created_at", { ascending: false });
@@ -137,16 +139,18 @@ async function loadCommunity() {
 
     showMessage(
       members.length
-        ? "Approved community profiles loaded."
+        ? "Visible community profiles loaded."
         : "No visible community profiles are available yet."
     );
 
   } catch (error) {
     console.error("Community error:", error);
+
     members = [];
     renderMembers([]);
+
     showMessage(
-      "Unable to load community profiles. Please try again.",
+      "Unable to load community profiles. Please refresh.",
       true
     );
   }
