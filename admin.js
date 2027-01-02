@@ -3,6 +3,7 @@ import { supabase } from "./supabase.js";
 
 const adminMessage = document.getElementById("adminMessage");
 const logoutButton = document.getElementById("adminLogout");
+const adminWarning = document.getElementById("adminWarning");
 
 function showMessage(message, isError = false) {
   adminMessage.textContent = message;
@@ -10,18 +11,17 @@ function showMessage(message, isError = false) {
 }
 
 async function loadAdminDashboard() {
-  showMessage("Verifying administrator access...");
+  showMessage("Checking administrator access...");
 
   try {
-    const { data: authData, error: authError } =
-      await supabase.auth.getUser();
+    const { data, error } = await supabase.auth.getUser();
 
-    if (authError || !authData.user) {
+    if (error || !data.user) {
       window.location.replace("index.html");
       return;
     }
 
-    if (!authData.user.email_confirmed_at) {
+    if (!data.user.email_confirmed_at) {
       showMessage("Please confirm your email first.", true);
       return;
     }
@@ -30,12 +30,12 @@ async function loadAdminDashboard() {
       await supabase.rpc("heartlink_is_admin");
 
     if (adminError || isAdmin !== true) {
-      showMessage(
-        "Access denied. Administrator permissions are required.",
-        true
-      );
+      if (adminWarning) adminWarning.hidden = false;
+      showMessage("Access denied. Administrator permissions required.", true);
       return;
     }
+
+    if (adminWarning) adminWarning.hidden = true;
 
     showMessage(
       "Administrator access verified. Welcome to HeartLink Admin."
