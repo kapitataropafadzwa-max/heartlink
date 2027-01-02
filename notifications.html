@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HeartLink notifications and updates.">
+  <title>Notifications | HeartLink</title>
+  <link rel="stylesheet" href="notifications.css">
+</head>
+<body>
+
+<header class="notifications-header">
+  <a href="dashboard.html" class="brand">HeartLink</a>
+
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="community.html">Community</a>
+    <a href="connections.html">Connections</a>
+    <a href="messages.html">Messages</a>
+    <button id="logoutButton" type="button">Logout</button>
+  </nav>
+</header>
+
+<main class="notifications-container">
+
+  <section class="notifications-welcome">
+    <div>
+      <h1>Notifications</h1>
+      <p>Stay updated with what's happening on HeartLink.</p>
+    </div>
+
+    <button id="markAllRead" type="button" disabled>
+      Mark all as read
+    </button>
+  </section>
+
+  <section class="notification-panel">
+
+    <div class="notification-toolbar">
+      <h2>Your Updates</h2>
+
+      <span id="unreadCount" class="unread-count">0 unread</span>
+    </div>
+
+    <div id="notificationList" class="notification-list"></div>
+
+    <div id="notificationEmpty" class="notification-empty">
+      <div class="notification-icon">♡</div>
+      <h3>You're all caught up!</h3>
+      <p>New notifications will appear here when available.</p>
+    </div>
+
+  </section>
+
+  <p id="notificationMessage" class="notification-message"></p>
+
+</main>
+
+<script type="module" src="notifications.js"></script>
+</body>
+</html>
