@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,15 +8,12 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <header class="header">
   <div class="logo">
     <img src="heartlink-logo.png" alt="HeartLink logo">
     <span>HeartLink</span>
   </div>
-
   <button id="menuToggle" aria-label="Open menu">☰</button>
-
   <nav id="navMenu">
     <a href="#home">Home</a>
     <a href="#about">About</a>
@@ -26,7 +22,6 @@
     <button id="openRegister">Join HeartLink</button>
   </nav>
 </header>
-
 <main>
   <section class="hero" id="home">
     <div class="hero-content">
@@ -39,7 +34,6 @@
       <button id="heroJoin">Join HeartLink</button>
     </div>
   </section>
-
   <section class="about" id="about">
     <h2>About HeartLink</h2>
     <p>
@@ -48,11 +42,9 @@
       with others in a respectful environment.
     </p>
   </section>
-
   <section class="membership" id="membership">
     <h2>Membership Plans</h2>
     <p>Choose the membership that suits you.</p>
-
     <div class="plans">
       <article class="plan">
         <h3>Free</h3>
@@ -60,14 +52,12 @@
         <p>Basic community access.</p>
         <button id="freePlan">Get Started</button>
       </article>
-
       <article class="plan">
         <h3>Premium</h3>
         <p class="price">$1.00 <small>/ month</small></p>
         <p>Additional community features.</p>
         <button data-plan="Premium">Choose Premium</button>
       </article>
-
       <article class="plan">
         <h3>Pro</h3>
         <p class="price">$1.99 <small>/ month</small></p>
@@ -75,13 +65,11 @@
         <button data-plan="Pro">Choose Pro</button>
       </article>
     </div>
-
     <p class="small-note">
       Membership upgrades do not remove basic safety,
       privacy or reporting protections.
     </p>
   </section>
-
   <section class="support">
     <h2>Need Help?</h2>
     <p>Contact the HeartLink support team.</p>
@@ -90,18 +78,19 @@
     </a>
   </section>
 </main>
-
 <footer>
   <p>© 2027 HeartLink. Connecting People. Building Friendships.</p>
+  <nav class="footer-links" aria-label="Legal information">
+    <a href="community-guidelines.html">Community Guidelines</a>
+    <a href="privacy-policy.html">Privacy Policy</a>
+    <a href="terms-of-service.html">Terms of Service</a>
+  </nav>
 </footer>
-
 <!-- ACCOUNT MODAL -->
 <div class="modal" id="authModal">
   <div class="modal-content">
     <button class="close-modal" id="closeAuth" aria-label="Close">×</button>
-
     <h2 id="authTitle">Join HeartLink</h2>
-
     <form id="authForm">
       <div id="usernameGroup">
         <label for="username">Display name</label>
@@ -111,7 +100,6 @@
           placeholder="Your display name"
         >
       </div>
-
       <label for="email">Email address</label>
       <input
         id="email"
@@ -119,7 +107,6 @@
         placeholder="you@example.com"
         required
       >
-
       <label for="password">Password</label>
       <input
         id="password"
@@ -128,20 +115,16 @@
         required
         minlength="8"
       >
-
       <div id="ageGroup">
         <label>
           <input id="ageConfirm" type="checkbox">
           I confirm that the age information I provide is accurate.
         </label>
       </div>
-
       <p id="authMessage" role="status"></p>
-
       <button type="submit" id="authSubmit">
         Create Account
       </button>
-
       <div id="forgotPasswordGroup" style="display:none; margin-top:15px;">
         <button
           type="button"
@@ -154,33 +137,27 @@
     </form>
   </div>
 </div>
-
 <!-- MEMBERSHIP REQUEST MODAL -->
 <div class="modal" id="paymentModal">
   <div class="modal-content">
     <button class="close-modal" id="closePayment" aria-label="Close">×</button>
-
     <h2>Membership Request</h2>
     <p id="paymentDescription"></p>
-
     <p>
       Contact support to confirm payment instructions and membership
       activation. Never share your EcoCash PIN or OTP.
     </p>
-
     <a id="whatsappPayment" href="#" target="_blank" rel="noopener">
       Contact HeartLink Support
     </a>
   </div>
 </div>
-
 <!-- FIXED HOMEPAGE QUICK ACTIONS -->
 <div class="home-bottom-bar">
   <a href="#membership" class="bottom-plan-link">
     <span>⭐</span>
     <span>Pro Plans</span>
   </a>
-
   <a
     href="https://wa.me/263714562509?text=Hello%20HeartLink%20Support"
     class="bottom-support-link"
@@ -191,9 +168,6 @@
     <span>Contact Support</span>
   </a>
 </div>
-
 <script type="module" src="app.js"></script>
-
 </body>
 </html>
-
