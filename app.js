@@ -1,5 +1,3 @@
-
-
 import { supabase } from "./supabase.js";
 
 const SUPPORT_NUMBER = "263714562509";
