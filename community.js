@@ -1,15 +1,22 @@
 
 import { supabase } from "./supabase.js";
 
-const userName = document.getElementById("userName");
-const profileName = document.getElementById("profileName");
-const userEmail = document.getElementById("userEmail");
-const userInitial = document.getElementById("userInitial");
-const dashboardMessage = document.getElementById("dashboardMessage");
-const logoutButton = document.getElementById("logoutButton");
+const memberSearch = document.getElementById("memberSearch");
+const memberFilter = document.getElementById("memberFilter");
+const membersGrid = document.getElementById("membersGrid");
+const communityMessage = document.getElementById("communityMessage");
+const memberCount = document.getElementById("memberCount");
 
-async function loadDashboard() {
-  dashboardMessage.textContent = "Loading your account...";
+let members = [];
+
+function showMessage(message) {
+  communityMessage.textContent = message;
+  communityMessage.style.display = "block";
+}
+
+async function loadCommunity() {
+  showMessage("Checking your account...");
+  memberCount.textContent = "";
 
   try {
     const { data, error } = await supabase.auth.getUser();
@@ -19,61 +26,43 @@ async function loadDashboard() {
       return;
     }
 
-    const user = data.user;
-
-    const { data: profile, error: profileError } = await supabase
-      .from("profiles")
-      .select("display_name")
-      .eq("id", user.id)
-      .maybeSingle();
-
-    if (profileError) {
-      console.error("Profile loading error:", profileError);
+    if (!data.user.email_confirmed_at) {
+      showMessage("Please confirm your email before accessing Community.");
+      return;
     }
 
-    const name =
-      profile?.display_name ||
-      user.user_metadata?.display_name ||
-      user.user_metadata?.username ||
-      "HeartLink Member";
+    showMessage(
+      "Community is being prepared. Member profiles will appear when age-group and privacy protections are ready."
+    );
 
-    userName.textContent = name;
-    profileName.textContent = name;
-    userEmail.textContent = user.email || "Email unavailable";
-    userInitial.textContent = name.charAt(0).toUpperCase();
-
-    dashboardMessage.textContent = "Your dashboard is ready.";
+    membersGrid.replaceChildren();
+    memberCount.textContent = "Member directory coming soon";
 
   } catch (error) {
-    console.error("Dashboard error:", error);
-    dashboardMessage.textContent =
-      "Unable to load your dashboard. Please refresh.";
+    console.error("Community error:", error);
+    showMessage("Unable to load Community. Please refresh.");
   }
 }
 
-logoutButton.addEventListener("click", async () => {
-  logoutButton.disabled = true;
-  logoutButton.textContent = "Logging out...";
+memberSearch.addEventListener("input", () => {
+  const search = memberSearch.value.trim().toLowerCase();
 
-  try {
-    const { error } = await supabase.auth.signOut();
+  const filtered = members.filter(member =>
+    (member.display_name || "").toLowerCase().includes(search)
+  );
 
-    if (error) {
-      throw error;
-    }
-
-    window.location.replace("index.html");
-
-  } catch (error) {
-    console.error("Logout error:", error);
-
-    dashboardMessage.textContent =
-      "Logout failed. Please try again.";
-
-    logoutButton.disabled = false;
-    logoutButton.textContent = "Logout";
-  }
+  memberCount.textContent = filtered.length + " members found";
 });
 
-loadDashboard();
+memberFilter.addEventListener("change", () => {
+  if (memberFilter.value === "newest") {
+    members.sort(
+      (a, b) => new Date(b.created_at) - new Date(a.created_at)
+    );
+  }
+
+  memberCount.textContent = members.length + " members";
+});
+
+loadCommunity();
 
