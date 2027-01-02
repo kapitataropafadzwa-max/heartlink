@@ -9,6 +9,7 @@ const markAllRead = document.getElementById("markAllRead");
 const logoutButton = document.getElementById("logoutButton");
 
 let notifications = [];
+let currentUserId = null;
 
 function showMessage(message, isError = false) {
   notificationMessage.textContent = message;
@@ -16,10 +17,22 @@ function showMessage(message, isError = false) {
 }
 
 function updateUnreadCount() {
-  const unread = notifications.filter(item => !item.read).length;
+  const unread = notifications.filter(item => !item.is_read).length;
 
   unreadCount.textContent = `${unread} unread`;
   markAllRead.disabled = unread === 0;
+}
+
+function formatDate(value) {
+  if (!value) return "Date unavailable";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return "Date unavailable";
+  }
+
+  return date.toLocaleString();
 }
 
 function renderNotifications() {
@@ -31,7 +44,7 @@ function renderNotifications() {
     const card = document.createElement("article");
     card.className = "notification-item";
 
-    if (!item.read) {
+    if (!item.is_read) {
       card.classList.add("unread");
     }
 
@@ -43,13 +56,13 @@ function renderNotifications() {
     content.className = "notification-item-content";
 
     const heading = document.createElement("h3");
-    heading.textContent = item.title;
+    heading.textContent = "HeartLink Notification";
 
     const description = document.createElement("p");
-    description.textContent = item.description;
+    description.textContent = item.message || "You have a new notification.";
 
     const date = document.createElement("small");
-    date.textContent = item.date;
+    date.textContent = formatDate(item.created_at);
 
     content.append(heading, description, date);
     card.append(icon, content);
@@ -76,10 +89,28 @@ async function loadNotifications() {
       return;
     }
 
+    currentUserId = data.user.id;
+
+    showMessage("Loading your notifications...");
+
+    const { data: records, error: notificationError } = await supabase
+      .from("notifications")
+      .select("id, user_id, message, is_read, created_at")
+      .eq("user_id", currentUserId)
+      .order("created_at", { ascending: false });
+
+    if (notificationError) {
+      throw notificationError;
+    }
+
+    notifications = records || [];
+
     renderNotifications();
 
     showMessage(
-      "Notifications are ready. Live updates will be activated after backend setup."
+      notifications.length
+        ? "Your notifications have loaded."
+        : "You don't have any notifications yet."
     );
 
   } catch (error) {
@@ -88,8 +119,38 @@ async function loadNotifications() {
   }
 }
 
-markAllRead.addEventListener("click", () => {
-  showMessage("This feature will be activated after backend setup.");
+markAllRead.addEventListener("click", async () => {
+  if (!currentUserId) return;
+
+  const unread = notifications.filter(item => !item.is_read);
+
+  if (!unread.length) return;
+
+  markAllRead.disabled = true;
+  showMessage("Marking notifications as read...");
+
+  try {
+    const { error } = await supabase
+      .from("notifications")
+      .update({ is_read: true })
+      .eq("user_id", currentUserId)
+      .eq("is_read", false);
+
+    if (error) throw error;
+
+    notifications = notifications.map(item => ({
+      ...item,
+      is_read: true
+    }));
+
+    renderNotifications();
+    showMessage("All notifications marked as read.");
+
+  } catch (error) {
+    console.error("Mark notifications read error:", error);
+    showMessage("Unable to update notifications. Please try again.", true);
+    updateUnreadCount();
+  }
 });
 
 logoutButton.addEventListener("click", async () => {
