@@ -4,105 +4,178 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Your HeartLink community dashboard.">
-  <title>HeartLink | Dashboard</title>
+  <meta name="description" content="HeartLink — Connect with your community.">
+  <title>HeartLink | Chats</title>
   <link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
 
-<header class="dashboard-header">
-  <a href="index.html" class="brand">
-    <img src="heartlink-logo.png" alt="HeartLink logo">
+<header class="top-header">
+  <div class="top-brand">
+    <img src="heartlink-logo.png" alt="HeartLink">
     <span>HeartLink</span>
-  </a>
-  <button id="logoutButton" type="button">Logout</button>
+  </div>
+  <div class="header-actions">
+    <button type="button" aria-label="Search">⌕</button>
+    <button type="button" aria-label="More options">⋮</button>
+  </div>
 </header>
 
-<main class="app-container">
+<main class="main-content">
 
-  <section class="welcome-section">
-    <div>
-      <p class="eyebrow">YOUR HEARTLINK SPACE</p>
-      <h1>Hello, <span id="userName">Member</span>!</h1>
-      <p>Connect, share and discover your community.</p>
-    </div>
-  </section>
-
-  <section class="account-card">
-    <div class="avatar" id="userInitial">H</div>
-    <div class="account-details">
-      <h2 id="profileName">Loading profile...</h2>
-      <p id="userEmail">Loading email...</p>
-      <span class="account-status">Signed in</span>
-    </div>
-    <a href="profile.html" class="edit-button">Edit Profile</a>
-  </section>
-
+  <!-- CHATS -->
   <section id="chatsView" class="dashboard-view active">
-    <h2>Chats</h2>
-    <p class="section-description">Your conversations will appear here.</p>
-    <div class="empty-state">
-      <div class="empty-icon">💬</div>
-      <h3>No conversations yet</h3>
-      <p>When messaging becomes available, your conversations will appear here.</p>
+
+    <div class="page-heading">
+      <h1>Chats</h1>
+      <button class="new-chat-button" type="button" aria-label="New chat">＋</button>
     </div>
+
+    <div class="search-box">
+      <span>⌕</span>
+      <input id="chatSearch" type="search" placeholder="Search conversations">
+    </div>
+
+    <div class="chat-filters">
+      <button class="filter-button active" data-filter="all">All</button>
+      <button class="filter-button" data-filter="unread">Unread</button>
+      <button class="filter-button" data-filter="groups">Groups</button>
+    </div>
+
+    <div class="stories-heading">
+      <h2>Community</h2>
+      <button type="button" data-open-view="communityView">See all</button>
+    </div>
+
+    <div class="community-strip">
+      <button class="community-person own-profile" type="button" data-open-view="profileView">
+        <div class="story-avatar add-avatar">＋</div>
+        <span>Your profile</span>
+      </button>
+
+      <div class="community-person">
+        <div class="story-avatar placeholder-avatar">H</div>
+        <span>Discover</span>
+      </div>
+
+      <div class="community-person">
+        <div class="story-avatar placeholder-avatar">H</div>
+        <span>People</span>
+      </div>
+
+      <div class="community-person">
+        <div class="story-avatar placeholder-avatar">H</div>
+        <span>Community</span>
+      </div>
+    </div>
+
+    <div class="conversation-heading">
+      <h2>Recent conversations</h2>
+    </div>
+
+    <div id="conversationList" class="conversation-list">
+      <div class="empty-conversations">
+        <div class="empty-chat-icon">💬</div>
+        <h3>Your conversations will appear here</h3>
+        <p>Connect with people in the HeartLink community to get started.</p>
+      </div>
+    </div>
+
   </section>
 
+  <!-- COMMUNITY -->
   <section id="communityView" class="dashboard-view">
-    <h2>Community</h2>
-    <p class="section-description">Discover people and shared interests.</p>
-    <div class="empty-state">
-      <div class="empty-icon">🌍</div>
-      <h3>Welcome to HeartLink</h3>
-      <p>Community discovery is coming soon.</p>
+    <div class="page-heading">
+      <h1>Community</h1>
+    </div>
+
+    <div class="search-box">
+      <span>⌕</span>
+      <input type="search" placeholder="Find interests and communities">
+    </div>
+
+    <div class="section-empty">
+      <div class="large-icon">🌍</div>
+      <h2>Discover your community</h2>
+      <p>Explore shared interests and meet people in a respectful, safe environment.</p>
     </div>
   </section>
 
+  <!-- REQUESTS -->
   <section id="requestsView" class="dashboard-view">
-    <h2>Requests</h2>
-    <p class="section-description">Manage people who want to connect.</p>
-    <div class="empty-state">
-      <div class="empty-icon">🤝</div>
-      <h3>No requests yet</h3>
-      <p>Connection requests will appear here.</p>
+    <div class="page-heading">
+      <h1>Requests</h1>
+    </div>
+
+    <div class="section-empty">
+      <div class="large-icon">🤝</div>
+      <h2>Connection requests</h2>
+      <p>Requests from people who want to connect with you will appear here.</p>
     </div>
   </section>
 
-  <section id="profileView" class="dashboard-view">
-    <h2>My Profile</h2>
-    <p class="section-description">Manage your HeartLink account.</p>
-    <div class="profile-panel">
-      <div class="avatar large" id="profileInitial">H</div>
-      <h3 id="profileDisplayName">Loading profile...</h3>
-      <p id="profileEmail">Loading email...</p>
-      <a href="profile.html" class="edit-button">Edit Profile</a>
+  <!-- UPDATES -->
+  <section id="updatesView" class="dashboard-view">
+    <div class="page-heading">
+      <h1>Updates</h1>
     </div>
+
+    <div class="section-empty">
+      <div class="large-icon">◉</div>
+      <h2>Community updates</h2>
+      <p>Updates and announcements will appear here.</p>
+    </div>
+  </section>
+
+  <!-- PROFILE -->
+  <section id="profileView" class="dashboard-view">
+    <div class="page-heading">
+      <h1>Profile</h1>
+    </div>
+
+    <div class="profile-card">
+      <div class="profile-avatar" id="profileInitial">H</div>
+      <h2 id="profileDisplayName">Loading profile...</h2>
+      <p id="profileEmail">Loading email...</p>
+      <a href="profile.html" class="edit-profile-button">Edit profile</a>
+    </div>
+
+    <button id="logoutButton" class="logout-button" type="button">
+      Log out
+    </button>
   </section>
 
   <p id="dashboardMessage" role="status"></p>
 
 </main>
 
-<nav class="bottom-navigation" aria-label="Dashboard navigation">
+<nav class="bottom-navigation" aria-label="Main navigation">
+
   <button class="nav-item active" data-view="chatsView" type="button">
-    <span>💬</span>
+    <span class="nav-icon">▤</span>
     <small>Chats</small>
   </button>
 
+  <button class="nav-item" data-view="updatesView" type="button">
+    <span class="nav-icon">◉</span>
+    <small>Updates</small>
+  </button>
+
   <button class="nav-item" data-view="communityView" type="button">
-    <span>🌍</span>
+    <span class="nav-icon">◎</span>
     <small>Community</small>
   </button>
 
   <button class="nav-item" data-view="requestsView" type="button">
-    <span>🤝</span>
+    <span class="nav-icon">♧</span>
     <small>Requests</small>
   </button>
 
   <button class="nav-item" data-view="profileView" type="button">
-    <span>👤</span>
+    <span class="nav-icon">○</span>
     <small>Profile</small>
   </button>
+
 </nav>
 
 <script type="module" src="dashboard.js"></script>
