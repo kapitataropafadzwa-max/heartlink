@@ -1,4 +1,5 @@
 
+
 import { supabase } from "./supabase.js";
 
 const SUPPORT_NUMBER = "263714562509";
@@ -108,12 +109,14 @@ authForm.addEventListener("submit", async event => {
 
   if (authMode === "register") {
     if (!ageConfirm) {
-      message.textContent = "Please confirm your age information is accurate.";
+      message.textContent =
+        "Please confirm your age information is accurate.";
       return;
     }
 
     if (username.length < 3 || username.length > 20) {
-      message.textContent = "Display name must be 3–20 characters.";
+      message.textContent =
+        "Display name must be 3–20 characters.";
       return;
     }
   }
@@ -141,21 +144,36 @@ authForm.addEventListener("submit", async event => {
         : "Registration received. Check your email for a confirmation link.";
 
     } else {
-      const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password
-      });
+      const { data, error } =
+        await supabase.auth.signInWithPassword({
+          email,
+          password
+        });
 
       if (error) throw error;
 
-      message.textContent = "Login successful.";
+      if (!data.user || !data.session) {
+        throw new Error("Login was not completed. Please try again.");
+      }
+
+      message.textContent =
+        "Login successful. Opening your dashboard...";
+
+      closeModal(authModal);
+
+      window.location.href = "dashboard.html";
+      return;
     }
 
   } catch (error) {
     console.error("HeartLink error:", error);
-    message.textContent = error.message || "Unable to complete your request.";
+
+    message.textContent =
+      error.message || "Unable to complete your request.";
+
   } finally {
     submit.disabled = false;
+
     submit.textContent =
       authMode === "register" ? "Create Account" : "Login";
   }
@@ -166,7 +184,8 @@ document.querySelectorAll("[data-plan]").forEach(button => {
   button.addEventListener("click", () => {
     selectedPlan = button.dataset.plan;
 
-    const amount = selectedPlan === "Premium" ? "$1.00" : "$1.99";
+    const amount =
+      selectedPlan === "Premium" ? "$1.00" : "$1.99";
 
     document.getElementById("paymentDescription").textContent =
       selectedPlan + " membership — " + amount + " per month.";
@@ -182,7 +201,8 @@ document.getElementById("whatsappPayment").addEventListener("click", event => {
     return;
   }
 
-  const amount = selectedPlan === "Premium" ? "$1.00" : "$1.99";
+  const amount =
+    selectedPlan === "Premium" ? "$1.00" : "$1.99";
 
   const message =
     "Hello HeartLink Support. I would like information about the " +
