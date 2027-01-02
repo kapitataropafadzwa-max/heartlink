@@ -10,28 +10,40 @@ function showMessage(message, isError = false) {
 }
 
 async function loadAdminDashboard() {
-  showMessage("Checking your account...");
+  showMessage("Verifying administrator access...");
 
   try {
-    const { data, error } = await supabase.auth.getUser();
+    const { data: authData, error: authError } =
+      await supabase.auth.getUser();
 
-    if (error || !data.user) {
+    if (authError || !authData.user) {
       window.location.replace("index.html");
       return;
     }
 
-    if (!data.user.email_confirmed_at) {
+    if (!authData.user.email_confirmed_at) {
       showMessage("Please confirm your email first.", true);
       return;
     }
 
+    const { data: isAdmin, error: adminError } =
+      await supabase.rpc("heartlink_is_admin");
+
+    if (adminError || isAdmin !== true) {
+      showMessage(
+        "Access denied. Administrator permissions are required.",
+        true
+      );
+      return;
+    }
+
     showMessage(
-      "Admin dashboard preview loaded. Administrator permissions and management tools are awaiting secure backend configuration."
+      "Administrator access verified. Welcome to HeartLink Admin."
     );
 
   } catch (error) {
     console.error("Admin dashboard error:", error);
-    showMessage("Unable to load the dashboard.", true);
+    showMessage("Unable to verify administrator access.", true);
   }
 }
 
@@ -50,4 +62,3 @@ logoutButton.addEventListener("click", async () => {
 });
 
 loadAdminDashboard();
-
