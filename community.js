@@ -3,7 +3,6 @@ import { supabase } from "./supabase.js";
 
 const memberSearch = document.getElementById("memberSearch");
 const memberFilter = document.getElementById("memberFilter");
-const interestSearch = document.getElementById("interestSearch");
 
 const membersGrid = document.getElementById("membersGrid");
 const communityMessage = document.getElementById("communityMessage");
@@ -67,19 +66,12 @@ function renderMembers(list) {
 
 function filterMembers() {
   const search = memberSearch.value.trim().toLowerCase();
-  const interest = interestSearch.value.trim().toLowerCase();
 
   let filtered = members.filter(member => {
     const name = (member.display_name || "").toLowerCase();
     const username = (member.username || "").toLowerCase();
 
-    const matchesSearch =
-      name.includes(search) || username.includes(search);
-
-    // Interests are not currently stored in the database.
-    const matchesInterest = interest === "";
-
-    return matchesSearch && matchesInterest;
+    return name.includes(search) || username.includes(search);
   });
 
   if (memberFilter.value === "newest") {
@@ -92,6 +84,10 @@ function filterMembers() {
 }
 
 async function loadCommunity() {
+  membersGrid.replaceChildren();
+  emptyState.hidden = true;
+  memberCount.textContent = "Loading members...";
+
   showMessage("Checking your account...");
 
   try {
@@ -127,7 +123,7 @@ async function loadCommunity() {
 
     const { data: profiles, error: profilesError } = await supabase
       .from("profiles")
-      .select("id, username, display_name, bio, created_at, community_visible")
+      .select("id, username, display_name, bio, created_at")
       .eq("community_visible", true)
       .neq("id", data.user.id)
       .order("created_at", { ascending: false });
@@ -150,14 +146,13 @@ async function loadCommunity() {
     renderMembers([]);
 
     showMessage(
-      "Unable to load community profiles. Please refresh.",
+      "Unable to load community profiles: " + error.message,
       true
     );
   }
 }
 
 memberSearch.addEventListener("input", filterMembers);
-interestSearch.addEventListener("input", filterMembers);
 memberFilter.addEventListener("change", filterMembers);
 
 logoutButton.addEventListener("click", async () => {
