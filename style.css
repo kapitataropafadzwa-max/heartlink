@@ -30,6 +30,7 @@ body {
   background: var(--background);
   color: var(--text);
   line-height: 1.6;
+  padding-bottom: 75px;
 }
 
 img {
@@ -363,6 +364,50 @@ footer p {
   font-weight: 700;
 }
 
+/* Fixed homepage bottom bar */
+
+.home-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 10px;
+  padding: 10px 14px;
+  background: #21183D;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  z-index: 150;
+  box-shadow: 0 -5px 20px rgba(0,0,0,0.15);
+}
+
+.home-bottom-bar a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 1;
+  padding: 11px 8px;
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.bottom-plan-link {
+  background: #7547E8;
+}
+
+.bottom-support-link {
+  background: #168C52;
+}
+
+.whatsapp-icon {
+  font-size: 20px;
+}
+
 /* Mobile layout */
 
 @media (max-width: 760px) {
@@ -431,10 +476,24 @@ footer p {
   .modal-content {
     padding: 30px 20px;
   }
+
+  .home-bottom-bar a {
+    font-size: 13px;
+  }
 }
 
 @media (max-width: 380px) {
   .hero h1 {
     font-size: 34px;
   }
+
+  .home-bottom-bar {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .home-bottom-bar a {
+    font-size: 12px;
+  }
 }
+
