@@ -1,0 +1,63 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Members | HeartLink Admin</title>
+  <link rel="stylesheet" href="admin.css">
+  <style>
+    .members-container {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 20px;
+    }
+    .member-card {
+      background: white;
+      border: 1px solid #e9e4f2;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 14px 0;
+    }
+    .member-meta {
+      color: #777187;
+      font-size: 13px;
+    }
+    #memberSearch {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin: 15px 0;
+    }
+  </style>
+</head>
+<body>
+
+<header class="admin-header">
+  <a href="admin.html" class="brand">HeartLink <span>Admin</span></a>
+  <nav>
+    <a href="admin.html">Dashboard</a>
+    <button id="adminLogout" type="button">Logout</button>
+  </nav>
+</header>
+
+<main class="members-container">
+  <h1>Community Members</h1>
+  <p>View registered HeartLink member profiles.</p>
+
+  <input
+    id="memberSearch"
+    type="search"
+    placeholder="Search by username or display name..."
+    aria-label="Search members"
+  >
+
+  <p id="memberMessage" role="status">Loading members...</p>
+  <section id="membersList"></section>
+</main>
+
+<script type="module" src="members.js"></script>
+</body>
+</html>
