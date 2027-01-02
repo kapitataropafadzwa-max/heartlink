@@ -1,4 +1,3 @@
-
 :root {
   --purple: #7547E8;
   --coral: #FF526D;
@@ -10,18 +9,15 @@
   --border: #E9E4F2;
   --shadow: 0 12px 35px rgba(33, 24, 61, .09);
 }
-
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
-
 html {
   scroll-behavior: smooth;
   width: 100%;
 }
-
 body {
   width: 100%;
   min-width: 320px;
@@ -32,26 +28,21 @@ body {
   line-height: 1.6;
   padding-bottom: 75px;
 }
-
 img {
   max-width: 100%;
   height: auto;
 }
-
 a {
   color: inherit;
   text-decoration: none;
 }
-
 button, input {
   font: inherit;
 }
-
 button {
   cursor: pointer;
   border: none;
 }
-
 .header {
   width: 100%;
   min-height: 75px;
@@ -65,7 +56,6 @@ button {
   top: 0;
   z-index: 100;
 }
-
 .logo {
   display: flex;
   align-items: center;
@@ -74,36 +64,30 @@ button {
   font-size: 23px;
   font-weight: 800;
 }
-
 .logo img {
   width: 48px;
   height: 48px;
   object-fit: contain;
   display: block;
 }
-
 #menuToggle {
   display: none;
   color: white;
   background: transparent;
   font-size: 26px;
 }
-
 #navMenu {
   display: flex;
   align-items: center;
   gap: 18px;
 }
-
 #navMenu a {
   color: white;
   font-size: 14px;
 }
-
 #navMenu a:hover {
   color: var(--coral);
 }
-
 #navMenu button,
 .hero button,
 .plan button {
@@ -113,12 +97,10 @@ button {
   background: var(--purple);
   color: white;
 }
-
 #navMenu button:first-of-type {
   background: transparent;
   border: 1px solid white;
 }
-
 .hero {
   width: 100%;
   min-height: 480px;
@@ -128,12 +110,10 @@ button {
   display: flex;
   align-items: center;
 }
-
 .hero-content {
   width: 100%;
   max-width: 650px;
 }
-
 .eyebrow {
   color: var(--coral);
   font-weight: 800;
@@ -141,34 +121,28 @@ button {
   letter-spacing: 2px;
   margin-bottom: 12px;
 }
-
 .hero h1 {
   font-size: clamp(36px, 6vw, 58px);
   line-height: 1.12;
   margin-bottom: 20px;
 }
-
 .hero-content > p:not(.eyebrow) {
   max-width: 540px;
   color: #E6DFF5;
   margin-bottom: 26px;
 }
-
 .hero button {
   background: var(--coral);
 }
-
 .about,
 .membership,
 .support {
   width: 100%;
   padding: 65px 8%;
 }
-
 .about {
   text-align: center;
 }
-
 .about h2,
 .membership h2,
 .support h2 {
@@ -176,29 +150,24 @@ button {
   font-size: 30px;
   margin-bottom: 12px;
 }
-
 .about p {
   max-width: 700px;
   margin: auto;
   color: var(--muted);
 }
-
 .membership {
   background: #F0EBFA;
   text-align: center;
 }
-
 .membership > p {
   color: var(--muted);
 }
-
 .plans {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
   margin-top: 30px;
 }
-
 .plan {
   background: white;
   border: 1px solid var(--border);
@@ -207,48 +176,39 @@ button {
   box-shadow: var(--shadow);
   text-align: center;
 }
-
 .plan h3 {
   color: var(--dark);
   margin-bottom: 10px;
 }
-
 .plan p {
   color: var(--muted);
   margin-bottom: 12px;
 }
-
 .plan .price {
   color: var(--purple);
   font-size: 34px;
   font-weight: 800;
 }
-
 .price small {
   font-size: 14px;
   font-weight: 400;
 }
-
 .plan button {
   width: 100%;
   margin-top: 12px;
 }
-
 .small-note {
   font-size: 12px;
   color: var(--muted);
   margin-top: 22px;
 }
-
 .support {
   background: #EAE3FA;
   text-align: center;
 }
-
 .support p {
   margin-bottom: 15px;
 }
-
 .support a {
   display: inline-block;
   background: var(--purple);
@@ -257,7 +217,6 @@ button {
   border-radius: 9px;
   font-weight: 700;
 }
-
 footer {
   width: 100%;
   background: var(--dark);
@@ -265,14 +224,28 @@ footer {
   padding: 30px 7%;
   text-align: center;
 }
-
 footer p {
   color: #C9C0DA;
   font-size: 13px;
 }
-
+/* Legal footer links */
+.footer-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 15px;
+}
+.footer-links a {
+  color: #FFFFFF;
+  font-size: 13px;
+  text-decoration: underline;
+}
+.footer-links a:hover {
+  color: var(--coral);
+}
 /* Account and membership windows */
-
 .modal {
   display: none;
   position: fixed;
@@ -284,11 +257,9 @@ footer p {
   padding: 18px;
   overflow-y: auto;
 }
-
 .modal.show {
   display: flex;
 }
-
 .modal-content {
   position: relative;
   background: white;
@@ -298,12 +269,10 @@ footer p {
   border-radius: 17px;
   box-shadow: var(--shadow);
 }
-
 .modal-content h2 {
   color: var(--dark);
   margin-bottom: 20px;
 }
-
 .close-modal {
   position: absolute;
   top: 10px;
@@ -312,14 +281,12 @@ footer p {
   color: var(--muted);
   background: transparent;
 }
-
 .modal-content label {
   display: block;
   margin: 13px 0 5px;
   font-size: 13px;
   font-weight: 700;
 }
-
 .modal-content input:not([type="checkbox"]) {
   width: 100%;
   padding: 13px;
@@ -328,11 +295,9 @@ footer p {
   outline: none;
   margin-bottom: 10px;
 }
-
 .modal-content input:focus {
   border-color: var(--purple);
 }
-
 #ageGroup label {
   display: flex;
   align-items: flex-start;
@@ -340,7 +305,6 @@ footer p {
   font-size: 12px;
   color: var(--muted);
 }
-
 #authSubmit {
   width: 100%;
   padding: 13px;
@@ -350,22 +314,18 @@ footer p {
   font-weight: 700;
   margin-top: 12px;
 }
-
 #authMessage {
   margin-top: 12px;
   font-size: 13px;
   color: var(--purple);
 }
-
 #paymentModal a {
   display: inline-block;
   margin-top: 12px;
   color: var(--purple);
   font-weight: 700;
 }
-
 /* Fixed homepage bottom bar */
-
 .home-bottom-bar {
   position: fixed;
   bottom: 0;
@@ -382,7 +342,6 @@ footer p {
   z-index: 150;
   box-shadow: 0 -5px 20px rgba(0,0,0,0.15);
 }
-
 .home-bottom-bar a {
   display: flex;
   align-items: center;
@@ -395,40 +354,31 @@ footer p {
   font-size: 14px;
   font-weight: 700;
 }
-
 .bottom-plan-link {
   background: #7547E8;
 }
-
 .bottom-support-link {
   background: #168C52;
 }
-
 .whatsapp-icon {
   font-size: 20px;
 }
-
 /* Mobile layout */
-
 @media (max-width: 760px) {
   .header {
     padding: 12px 5%;
     flex-wrap: wrap;
   }
-
   .logo {
     font-size: 20px;
   }
-
   .logo img {
     width: 42px;
     height: 42px;
   }
-
   #menuToggle {
     display: block;
   }
-
   #navMenu {
     display: none;
     width: 100%;
@@ -437,63 +387,53 @@ footer p {
     gap: 12px;
     padding: 12px 0;
   }
-
   #navMenu.open {
     display: flex;
   }
-
   #navMenu a,
   #navMenu button {
     width: 100%;
     text-align: center;
     padding: 12px;
   }
-
   .hero {
     min-height: 410px;
     padding: 60px 7%;
   }
-
   .hero h1 {
     font-size: 39px;
   }
-
   .about,
   .membership,
   .support {
     padding: 48px 6%;
   }
-
   .plans {
     grid-template-columns: 1fr;
     gap: 18px;
   }
-
   .plan {
     padding: 25px 20px;
   }
-
   .modal-content {
     padding: 30px 20px;
   }
-
   .home-bottom-bar a {
     font-size: 13px;
   }
 }
-
 @media (max-width: 380px) {
   .hero h1 {
     font-size: 34px;
   }
-
   .home-bottom-bar {
     padding: 8px;
     gap: 6px;
   }
-
   .home-bottom-bar a {
     font-size: 12px;
   }
+  .footer-links {
+    gap: 12px;
+  }
 }
-
