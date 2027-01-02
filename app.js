@@ -1,5 +1,4 @@
 
-
 import { supabase } from "./supabase.js";
 
 const SUPPORT_NUMBER = "263714562509";
@@ -9,6 +8,12 @@ const menuToggle = document.getElementById("menuToggle");
 const authModal = document.getElementById("authModal");
 const paymentModal = document.getElementById("paymentModal");
 const authForm = document.getElementById("authForm");
+
+const forgotPasswordGroup =
+  document.getElementById("forgotPasswordGroup");
+
+const forgotPasswordButton =
+  document.getElementById("forgotPassword");
 
 let authMode = "register";
 let selectedPlan = "";
@@ -66,11 +71,16 @@ function openAuth(mode) {
   const registering = mode === "register";
 
   title.textContent = registering ? "Join HeartLink" : "Welcome Back";
+
   usernameGroup.style.display = registering ? "block" : "none";
   username.required = registering;
+
   ageGroup.style.display = registering ? "block" : "none";
   ageConfirm.required = registering;
   ageConfirm.checked = false;
+
+  forgotPasswordGroup.style.display =
+    registering ? "none" : "block";
 
   submit.textContent = registering ? "Create Account" : "Login";
   message.textContent = "";
@@ -92,6 +102,45 @@ document.getElementById("heroJoin").addEventListener("click", () => {
 
 document.getElementById("freePlan").addEventListener("click", () => {
   openAuth("register");
+});
+
+// FORGOT PASSWORD
+forgotPasswordButton.addEventListener("click", async () => {
+  const email = document.getElementById("email").value.trim();
+  const message = document.getElementById("authMessage");
+
+  if (!email) {
+    message.textContent = "Enter your email address first.";
+    return;
+  }
+
+  forgotPasswordButton.disabled = true;
+  forgotPasswordButton.textContent = "Sending reset link...";
+
+  try {
+    const { error } = await supabase.auth.resetPasswordForEmail(
+      email,
+      {
+        redirectTo:
+          "https://kapitataropafadzwa-max.github.io/heartlink/reset-password.html"
+      }
+    );
+
+    if (error) throw error;
+
+    message.textContent =
+      "If an account exists for this email, a password reset link will be sent.";
+
+  } catch (error) {
+    console.error("Password reset error:", error);
+
+    message.textContent =
+      error.message || "Unable to request a password reset.";
+
+  } finally {
+    forgotPasswordButton.disabled = false;
+    forgotPasswordButton.textContent = "Forgot your password?";
+  }
 });
 
 // SUPABASE AUTHENTICATION
@@ -131,7 +180,7 @@ authForm.addEventListener("submit", async event => {
         password,
         options: {
           data: {
-            username: username,
+            username,
             display_name: username
           }
         }
@@ -153,14 +202,10 @@ authForm.addEventListener("submit", async event => {
       if (error) throw error;
 
       if (!data.user || !data.session) {
-        throw new Error("Login was not completed. Please try again.");
+        throw new Error("Login was not completed.");
       }
 
-      message.textContent =
-        "Login successful. Opening your dashboard...";
-
       closeModal(authModal);
-
       window.location.href = "dashboard.html";
       return;
     }
@@ -173,7 +218,6 @@ authForm.addEventListener("submit", async event => {
 
   } finally {
     submit.disabled = false;
-
     submit.textContent =
       authMode === "register" ? "Create Account" : "Login";
   }
@@ -194,7 +238,7 @@ document.querySelectorAll("[data-plan]").forEach(button => {
   });
 });
 
-// SUPPORT PAYMENT REQUEST
+// WHATSAPP PAYMENT REQUEST
 document.getElementById("whatsappPayment").addEventListener("click", event => {
   if (!selectedPlan) {
     event.preventDefault();
@@ -214,3 +258,5 @@ document.getElementById("whatsappPayment").addEventListener("click", event => {
 });
 
 console.log("HeartLink application loaded.");
+
+
