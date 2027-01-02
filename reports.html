@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports | HeartLink Admin</title>
+  <link rel="stylesheet" href="admin.css">
+  <style>
+    .reports-container {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 20px;
+    }
+    .report-card {
+      background: white;
+      border: 1px solid #e9e4f2;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 15px 0;
+    }
+    .report-card p { overflow-wrap: anywhere; }
+    .report-card select, .report-card button {
+      padding: 10px;
+      margin: 6px 6px 6px 0;
+      border: 1px solid #ddd;
+      border-radius: 7px;
+    }
+    .report-card button {
+      background: #7547e8;
+      color: white;
+      cursor: pointer;
+    }
+    .report-meta { color: #777187; font-size: 13px; }
+  </style>
+</head>
+<body>
+<header class="admin-header">
+  <a href="admin.html" class="brand">HeartLink <span>Admin</span></a>
+  <nav>
+    <a href="admin.html">Dashboard</a>
+    <button id="adminLogout" type="button">Logout</button>
+  </nav>
+</header>
+
+<main class="reports-container">
+  <h1>Safety Reports</h1>
+  <p>Review and manage community safety reports.</p>
+  <p id="reportMessage" role="status">Loading reports...</p>
+  <section id="reportsList"></section>
+</main>
+
+<script type="module" src="reports.js"></script>
+</body>
+</html>
