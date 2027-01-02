@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Your personal HeartLink dashboard.">
+  <title>Dashboard | HeartLink</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<header class="dashboard-header">
+  <a href="index.html" class="brand">
+    <img src="heartlink-logo.png" alt="HeartLink logo">
+    <span>HeartLink</span>
+  </a>
+
+  <button id="logoutButton" type="button">Logout</button>
+</header>
+
+<main class="dashboard-container">
+
+  <section class="welcome-section">
+    <p class="eyebrow">YOUR HEARTLINK SPACE</p>
+    <h1>Welcome, <span id="userName">Member</span>!</h1>
+    <p>Your space to manage your account and stay connected.</p>
+  </section>
+
+  <section class="account-card">
+    <div class="avatar" id="userInitial">H</div>
+
+    <div class="account-details">
+      <h2 id="profileName">Loading profile...</h2>
+      <p id="userEmail">Loading email...</p>
+      <span class="account-status">Signed in</span>
+    </div>
+
+    <a href="profile.html" class="edit-button">Edit Profile</a>
+  </section>
+
+  <section class="dashboard-section">
+    <h2>Your Dashboard</h2>
+    <p class="section-description">
+      Choose where you want to go next.
+    </p>
+
+    <div class="dashboard-grid">
+
+      <a href="profile.html" class="dashboard-card">
+        <div class="card-icon">👤</div>
+        <h3>My Profile</h3>
+        <p>Manage your display name and profile information.</p>
+        <span>Open Profile →</span>
+      </a>
+
+      <article class="dashboard-card coming-soon">
+        <div class="card-icon">🌍</div>
+        <h3>Community</h3>
+        <p>Discover the HeartLink community.</p>
+        <span>Coming soon</span>
+      </article>
+
+      <article class="dashboard-card coming-soon">
+        <div class="card-icon">🤝</div>
+        <h3>Connections</h3>
+        <p>Manage your connection requests.</p>
+        <span>Coming soon</span>
+      </article>
+
+      <article class="dashboard-card coming-soon">
+        <div class="card-icon">🔔</div>
+        <h3>Notifications</h3>
+        <p>Stay updated with your account activity.</p>
+        <span>Coming soon</span>
+      </article>
+
+    </div>
+  </section>
+
+  <p id="dashboardMessage" role="status"></p>
+
+</main>
+
+<footer class="dashboard-footer">
+  <p>© 2027 HeartLink. Connecting People. Building Friendships.</p>
+</footer>
+
+<script type="module" src="dashboard.js"></script>
+
+</body>
+</html>
