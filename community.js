@@ -53,13 +53,11 @@ function renderMembers(list) {
     card.innerHTML = `
       <div class="member-top">
         <div class="member-avatar">${initial}</div>
-
         <div class="member-identity">
           <h3>${name}</h3>
           <p>@${user}</p>
         </div>
       </div>
-
       <p class="member-bio">${bio}</p>
       <p class="member-location">📍 ${location}</p>
       <p class="member-interests">⭐ ${interests}</p>
@@ -78,13 +76,10 @@ function filterMembers() {
     const username = (member.username || "").toLowerCase();
     const memberInterests = (member.interests || "").toLowerCase();
 
-    const matchesSearch =
-      name.includes(search) || username.includes(search);
-
-    const matchesInterest =
-      memberInterests.includes(interest);
-
-    return matchesSearch && matchesInterest;
+    return (
+      (name.includes(search) || username.includes(search)) &&
+      memberInterests.includes(interest)
+    );
   });
 
   if (memberFilter.value === "newest") {
@@ -108,24 +103,52 @@ async function loadCommunity() {
     }
 
     if (!data.user.email_confirmed_at) {
-      showMessage(
-        "Please confirm your email before accessing Community."
-      );
+      showMessage("Please confirm your email before accessing Community.");
       return;
     }
 
-    showMessage(
-      "Community interface is ready. Real member profiles will be connected after backend security is configured."
-    );
+    showMessage("Loading approved community profiles...");
 
-    // No real member data is loaded until database
-    // visibility and age-group protections are tested.
-    members = [];
-    renderMembers(members);
+    const { data: eligible, error: eligibilityError } =
+      await supabase.rpc("heartlink_user_is_eligible", {
+        check_user_id: data.user.id
+      });
+
+    if (eligibilityError) throw eligibilityError;
+
+    if (!eligible) {
+      members = [];
+      renderMembers([]);
+      showMessage("Your account is not eligible to access this community.");
+      return;
+    }
+
+    const { data: profiles, error: profilesError } = await supabase
+      .from("profiles")
+      .select("id, username, display_name, bio, location, interests, created_at, community_visible")
+      .eq("community_visible", true)
+      .neq("id", data.user.id)
+      .order("created_at", { ascending: false });
+
+    if (profilesError) throw profilesError;
+
+    members = profiles || [];
+    filterMembers();
+
+    showMessage(
+      members.length
+        ? "Approved community profiles loaded."
+        : "No visible community profiles are available yet."
+    );
 
   } catch (error) {
     console.error("Community error:", error);
-    showMessage("Unable to load Community. Please refresh.", true);
+    members = [];
+    renderMembers([]);
+    showMessage(
+      "Unable to load community profiles. Please try again.",
+      true
+    );
   }
 }
 
