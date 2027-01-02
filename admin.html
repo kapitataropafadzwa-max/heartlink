@@ -4,131 +4,95 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="HeartLink administration dashboard.">
+  <meta name="description" content="HeartLink administrator dashboard.">
   <title>Admin Dashboard | HeartLink</title>
   <link rel="stylesheet" href="admin.css">
 </head>
 <body>
 
 <header class="admin-header">
-  <a href="dashboard.html" class="brand">HeartLink <span>Admin</span></a>
-
-  <nav>
-    <a href="dashboard.html">Website</a>
-    <button id="adminLogout" type="button">Logout</button>
-  </nav>
+  <div>
+    <h1>HeartLink Admin</h1>
+    <p>Platform administration dashboard</p>
+  </div>
+  <button id="logoutButton" type="button">Logout</button>
 </header>
 
 <main class="admin-container">
 
-  <section class="admin-welcome">
-    <div>
-      <span class="eyebrow">ADMINISTRATION</span>
-      <h1>Admin Dashboard</h1>
-      <p>Manage and monitor the HeartLink platform.</p>
-    </div>
-    <div class="admin-avatar">A</div>
-  </section>
-
   <section class="admin-warning" id="adminWarning" hidden>
-  <strong>Administrator access is not enabled.</strong>
-  <p>Access to administration tools is restricted.</p>
-</section>
-  <section class="stats-grid">
-
-    <article class="stat-card">
-      <span>Total Members</span>
-      <strong id="totalMembers">—</strong>
-      <small>Registered accounts</small>
-    </article>
-
-    <article class="stat-card">
-      <span>Active Members</span>
-      <strong id="activeMembers">—</strong>
-      <small>Account activity</small>
-    </article>
-
-    <article class="stat-card">
-      <span>Pending Reports</span>
-      <strong id="pendingReports">—</strong>
-      <small>Awaiting review</small>
-    </article>
-
-    <article class="stat-card">
-      <span>Payment Requests</span>
-      <strong id="paymentRequests">—</strong>
-      <small>Awaiting verification</small>
-    </article>
-
+    <strong>Administrator access is not enabled.</strong>
+    <p>Access to administration tools is restricted.</p>
   </section>
 
-  <section class="admin-section">
-    <div class="section-heading">
-      <h2>Platform Management</h2>
-      <p>Administration tools</p>
+  <p id="adminMessage" role="status"></p>
+
+  <section class="admin-stats">
+    <div class="stat-card">
+      <h3>Total Members</h3>
+      <p id="totalMembers">—</p>
     </div>
+
+    <div class="stat-card">
+      <h3>Community Reports</h3>
+      <p id="totalReports">—</p>
+    </div>
+
+    <div class="stat-card">
+      <h3>Connections</h3>
+      <p id="totalConnections">—</p>
+    </div>
+  </section>
+
+  <section class="management-section">
+    <h2>Platform Management</h2>
 
     <div class="management-grid">
 
-    <a href="reports.html" class="management-card">
-  <span class="management-icon">⚑</span>
-  <h3>Reports</h3>
-  <p>Review reports and manage their status.</p>
-  <span class="management-link">Open Reports →</span>
-</a>
+      <a href="members.html" class="management-card">
+        <span class="management-icon">♙</span>
+        <h3>Members</h3>
+        <p>View and search registered member profiles.</p>
+        <span class="management-link">Open Members →</span>
+      </a>
 
-   <a href="members.html" class="management-card">
-  <span class="management-icon">♙</span>
-  <h3>Members</h3>
-  <p>View registered member accounts and profiles.</p>
-  <span class="management-link">Open Members →</span>
-</a>
-      <a href="#" class="management-card">
+      <a href="reports.html" class="management-card">
         <span class="management-icon">⚑</span>
         <h3>Reports</h3>
-        <p>Review safety reports and complaints.</p>
-        <span class="management-link">Coming soon →</span>
+        <p>Review and manage community safety reports.</p>
+        <span class="management-link">Open Reports →</span>
       </a>
 
-      <a href="#" class="management-card">
-        <span class="management-icon">$</span>
-        <h3>Payments</h3>
-        <p>Review membership payment requests.</p>
-        <span class="management-link">Coming soon →</span>
+      <a href="community-admin.html" class="management-card">
+        <span class="management-icon">♡</span>
+        <h3>Community</h3>
+        <p>Manage community profile visibility.</p>
+        <span class="management-link">Open Community →</span>
       </a>
 
-      <a href="#" class="management-card">
-        <span class="management-icon">★</span>
-        <h3>Memberships</h3>
-        <p>Manage membership plans and subscriptions.</p>
-        <span class="management-link">Coming soon →</span>
+      <a href="connections.html" class="management-card">
+        <span class="management-icon">↔</span>
+        <h3>Connections</h3>
+        <p>Open the connections area.</p>
+        <span class="management-link">Open Connections →</span>
       </a>
 
-      <a href="#" class="management-card">
-        <span class="management-icon">⚙</span>
-        <h3>Platform Settings</h3>
-        <p>Manage platform configuration.</p>
-        <span class="management-link">Coming soon →</span>
+      <a href="messages.html" class="management-card">
+        <span class="management-icon">✉</span>
+        <h3>Messages</h3>
+        <p>Open the messaging area.</p>
+        <span class="management-link">Open Messages →</span>
+      </a>
+
+      <a href="notifications.html" class="management-card">
+        <span class="management-icon">♧</span>
+        <h3>Notifications</h3>
+        <p>Open the notifications area.</p>
+        <span class="management-link">Open Notifications →</span>
       </a>
 
     </div>
   </section>
-
-  <section class="admin-section activity-section">
-    <div class="section-heading">
-      <h2>Recent Activity</h2>
-      <p>Platform activity overview</p>
-    </div>
-
-    <div id="activityList" class="activity-list">
-      <div class="activity-empty">
-        <h3>No activity available</h3>
-        <p>Activity records will appear after backend integration.</p>
-      </div>
-    </div>
-  </section>
-
-  <p id="adminMessage" class="admin-message"></p>
 
 </main>
 
