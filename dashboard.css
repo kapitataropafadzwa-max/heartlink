@@ -15,6 +15,10 @@
   padding: 0;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   min-width: 320px;
   font-family: Arial, Helvetica, sans-serif;
@@ -64,6 +68,7 @@ button {
   border-radius: 8px;
   color: white;
   background: transparent;
+  transition: background .2s;
 }
 
 #logoutButton:hover {
@@ -95,6 +100,7 @@ button {
   font-size: clamp(30px, 5vw, 43px);
   line-height: 1.2;
   margin-bottom: 12px;
+  overflow-wrap: anywhere;
 }
 
 .welcome-section p:last-child {
@@ -134,6 +140,7 @@ button {
 .account-details h2 {
   color: var(--dark);
   font-size: 20px;
+  overflow-wrap: anywhere;
 }
 
 .account-details p {
@@ -160,6 +167,12 @@ button {
   color: white;
   font-weight: 700;
   font-size: 13px;
+  text-align: center;
+  transition: background .2s;
+}
+
+.edit-button:hover {
+  background: var(--dark);
 }
 
 .dashboard-section h2 {
@@ -186,12 +199,20 @@ button {
   background: white;
   border: 1px solid var(--border);
   border-radius: 15px;
-  transition: transform .2s, box-shadow .2s;
+  transition: transform .2s, box-shadow .2s, border-color .2s;
 }
 
-.dashboard-card:not(.coming-soon):hover {
+.dashboard-card:hover {
   transform: translateY(-4px);
+  border-color: var(--purple);
   box-shadow: 0 10px 25px rgba(33, 24, 61, .09);
+}
+
+.dashboard-card:focus-visible,
+.edit-button:focus-visible,
+#logoutButton:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 3px;
 }
 
 .card-icon {
@@ -217,15 +238,6 @@ button {
   font-weight: 800;
 }
 
-.coming-soon {
-  background: #FAF9FC;
-  opacity: .8;
-}
-
-.coming-soon span {
-  color: var(--muted);
-}
-
 #dashboardMessage {
   margin-top: 20px;
   color: var(--muted);
@@ -242,6 +254,12 @@ button {
 
 .dashboard-footer p {
   color: #C9C0DA;
+}
+
+@media (min-width: 950px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 650px) {
@@ -274,7 +292,6 @@ button {
 
   .edit-button {
     width: 100%;
-    text-align: center;
   }
 
   .dashboard-grid {
@@ -284,6 +301,15 @@ button {
 
   .dashboard-card {
     min-height: 165px;
+    padding: 21px;
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
