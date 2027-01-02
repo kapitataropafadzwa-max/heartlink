@@ -8,7 +8,6 @@ const chatPlaceholder = document.getElementById("chatPlaceholder");
 const chatWindow = document.getElementById("chatWindow");
 const messagesNotice = document.getElementById("messagesNotice");
 const logoutButton = document.getElementById("logoutButton");
-
 const messageForm = document.getElementById("messageForm");
 
 let conversations = [];
@@ -29,7 +28,6 @@ function renderConversations() {
   });
 
   conversationList.replaceChildren();
-
   conversationEmpty.hidden = filtered.length > 0;
 
   filtered.forEach(conversation => {
@@ -63,15 +61,32 @@ async function loadMessagesPage() {
       return;
     }
 
-    showNotice(
-      "Your messaging interface is ready. Conversations will be activated after secure backend setup."
-    );
+    const { data: eligible, error: eligibilityError } =
+      await supabase.rpc("heartlink_user_is_eligible", {
+        check_user_id: data.user.id
+      });
 
+    if (eligibilityError || !eligible) {
+      showNotice(
+        "Your account is not currently eligible to access messaging.",
+        true
+      );
+      return;
+    }
+
+    conversations = [];
     renderConversations();
+
+    chatWindow.hidden = true;
+    chatPlaceholder.hidden = false;
+
+    showNotice(
+      "Messaging is currently disabled while HeartLink's age-assurance and moderation safeguards are being prepared."
+    );
 
   } catch (error) {
     console.error("Messages loading error:", error);
-    showNotice("Unable to load messages. Please refresh.", true);
+    showNotice("Unable to load the Messages page. Please refresh.", true);
   }
 }
 
@@ -79,8 +94,7 @@ conversationSearch.addEventListener("input", renderConversations);
 
 messageForm.addEventListener("submit", event => {
   event.preventDefault();
-
-  showNotice("Messaging is not available yet.");
+  showNotice("Messaging is currently disabled.");
 });
 
 logoutButton.addEventListener("click", async () => {
