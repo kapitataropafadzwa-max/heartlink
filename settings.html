@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your HeartLink account settings and privacy.">
+  <title>Settings | HeartLink</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+
+<header class="settings-header">
+  <a href="dashboard.html" class="logo">HeartLink</a>
+  <a href="dashboard.html" class="back-link">Back to Dashboard</a>
+</header>
+
+<main class="settings-container">
+
+  <section class="settings-heading">
+    <h1>Account Settings</h1>
+    <p>Manage your account, privacy and security.</p>
+  </section>
+
+  <section class="settings-card">
+    <h2>My Account</h2>
+    <p>Manage your personal account information.</p>
+
+    <a href="profile.html" class="settings-link">
+      <span>
+        <strong>My Profile</strong>
+        <small>Update your display name, bio and interests.</small>
+      </span>
+      <span>›</span>
+    </a>
+
+    <a href="membership.html" class="settings-link">
+      <span>
+        <strong>Membership</strong>
+        <small>View your membership options.</small>
+      </span>
+      <span>›</span>
+    </a>
+  </section>
+
+  <section class="settings-card">
+    <h2>Privacy and Safety</h2>
+    <p>Control how your information is shared.</p>
+
+    <a href="profile.html" class="settings-link">
+      <span>
+        <strong>Profile Visibility</strong>
+        <small>Manage whether your profile appears in the community.</small>
+      </span>
+      <span>›</span>
+    </a>
+
+    <a href="safety.html" class="settings-link">
+      <span>
+        <strong>Safety Centre</strong>
+        <small>Report concerns and manage blocked accounts.</small>
+      </span>
+      <span>›</span>
+    </a>
+  </section>
+
+  <section class="settings-card">
+    <h2>Support</h2>
+
+    <a href="index.html#contact" class="settings-link">
+      <span>
+        <strong>Contact Support</strong>
+        <small>Get help with your HeartLink account.</small>
+      </span>
+      <span>›</span>
+    </a>
+  </section>
+
+  <section class="settings-card account-actions">
+    <h2>Account Actions</h2>
+    <p>Sign out of your HeartLink account on this device.</p>
+
+    <button id="settingsLogout" class="logout-button">
+      Log Out
+    </button>
+
+    <p id="settingsMessage" class="settings-message"></p>
+  </section>
+
+  <footer class="settings-footer">
+    <p>HeartLink — Connecting People. Building Friendships.</p>
+  </footer>
+
+</main>
+
+<script type="module" src="settings.js"></script>
+</body>
+</html>
