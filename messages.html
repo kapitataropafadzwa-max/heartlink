@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HeartLink messages and conversations.">
+  <title>Messages | HeartLink</title>
+  <link rel="stylesheet" href="messages.css">
+</head>
+<body>
+
+<header class="messages-header">
+  <a href="dashboard.html" class="brand">HeartLink</a>
+
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="community.html">Community</a>
+    <a href="connections.html">Connections</a>
+    <button id="logoutButton" type="button">Logout</button>
+  </nav>
+</header>
+
+<main class="messages-container">
+
+  <section class="messages-welcome">
+    <h1>Messages</h1>
+    <p>Your conversations, all in one place.</p>
+  </section>
+
+  <section class="chat-layout">
+
+    <aside class="conversation-panel">
+      <div class="conversation-heading">
+        <h2>Conversations</h2>
+      </div>
+
+      <input
+        type="search"
+        id="conversationSearch"
+        placeholder="Search conversations..."
+        aria-label="Search conversations"
+      >
+
+      <div id="conversationList" class="conversation-list"></div>
+
+      <div id="conversationEmpty" class="conversation-empty">
+        <h3>No conversations yet</h3>
+        <p>Your conversations will appear here when messaging becomes available.</p>
+      </div>
+    </aside>
+
+    <section class="chat-panel">
+
+      <div class="chat-placeholder" id="chatPlaceholder">
+        <div class="chat-icon">♡</div>
+        <h2>Your messages</h2>
+        <p>Select a conversation to view it here.</p>
+      </div>
+
+      <div class="chat-window" id="chatWindow" hidden>
+
+        <div class="chat-header">
+          <div>
+            <h2 id="chatMemberName">Member</h2>
+            <p id="chatMemberUsername">@member</p>
+          </div>
+        </div>
+
+        <div class="chat-body" id="chatBody"></div>
+
+        <form id="messageForm" class="message-form">
+          <input
+            type="text"
+            id="messageInput"
+            placeholder="Messaging is not available yet"
+            maxlength="1000"
+            disabled
+          >
+          <button type="submit" disabled>Send</button>
+        </form>
+
+      </div>
+
+    </section>
+
+  </section>
+
+  <p id="messagesNotice" class="messages-notice"></p>
+
+</main>
+
+<script type="module" src="messages.js"></script>
+</body>
+</html>
