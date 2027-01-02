@@ -1,0 +1,89 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your HeartLink connections.">
+  <meta name="theme-color" content="#7547E8">
+  <title>Connections | HeartLink</title>
+  <link rel="stylesheet" href="connections.css">
+</head>
+<body>
+
+<header class="connections-header">
+  <a href="dashboard.html" class="brand">
+    <img src="heartlink-logo.png" alt="HeartLink logo">
+    <span>HeartLink</span>
+  </a>
+
+  <nav class="connections-nav">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="community.html">Community</a>
+    <a href="profile.html">My Profile</a>
+    <button id="logoutButton" type="button">Logout</button>
+  </nav>
+</header>
+
+<main class="connections-container">
+
+  <section class="connections-welcome">
+    <p class="eyebrow">YOUR HEARTLINK NETWORK</p>
+    <h1>Your Connections</h1>
+    <p>Manage your connection requests and the people you've connected with.</p>
+  </section>
+
+  <section class="connection-tabs">
+
+    <button class="connection-tab active" data-tab="received">
+      Received <span id="receivedCount">0</span>
+    </button>
+
+    <button class="connection-tab" data-tab="sent">
+      Sent <span id="sentCount">0</span>
+    </button>
+
+    <button class="connection-tab" data-tab="connected">
+      Connected <span id="connectedCount">0</span>
+    </button>
+
+  </section>
+
+  <section class="connection-content">
+
+    <div class="connection-toolbar">
+      <h2 id="connectionHeading">Received Requests</h2>
+
+      <input
+        type="search"
+        id="connectionSearch"
+        placeholder="Search connections..."
+        aria-label="Search connections"
+      >
+    </div>
+
+    <div id="connectionMessage" role="status">
+      Loading your connections...
+    </div>
+
+    <div id="connectionGrid" class="connection-grid"></div>
+
+    <div id="connectionEmpty" class="connection-empty" hidden>
+      <div class="empty-icon">🤝</div>
+      <h3>No connections here yet</h3>
+      <p>Visit Community to discover people and build connections.</p>
+      <a href="community.html">Explore Community →</a>
+    </div>
+
+  </section>
+
+</main>
+
+<footer class="connections-footer">
+  <p>© 2027 HeartLink. Connecting People. Building Friendships.</p>
+</footer>
+
+<script type="module" src="connections.js"></script>
+
+</body>
+</html>
