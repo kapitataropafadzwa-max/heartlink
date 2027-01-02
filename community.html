@@ -27,15 +27,15 @@
 <main class="community-container">
 
   <section class="community-welcome">
-    <p class="eyebrow">HEARTLINK COMMUNITY</p>
+    <p class="eyebrow">YOUR HEARTLINK SPACE</p>
     <h1>Discover your community.</h1>
     <p>
-      Find people who share your interests and build meaningful friendships.
+      Meet eligible community members, discover new connections
+      and build meaningful friendships.
     </p>
   </section>
 
   <section class="community-tools">
-
     <input
       type="search"
       id="memberSearch"
@@ -43,24 +43,17 @@
       aria-label="Search members"
     >
 
-    <select id="memberFilter" aria-label="Filter members">
+    <select id="memberFilter" aria-label="Sort members">
       <option value="all">All members</option>
       <option value="newest">Newest members</option>
     </select>
-
-    <input
-      type="text"
-      id="interestSearch"
-      placeholder="Filter by interest..."
-      aria-label="Filter by interest"
-    >
-
   </section>
 
   <section class="members-section">
 
     <div class="section-heading">
       <div>
+        <p class="eyebrow">MEET THE COMMUNITY</p>
         <h2>Community Members</h2>
         <p id="memberCount">Loading members...</p>
       </div>
@@ -75,7 +68,7 @@
     <div id="emptyState" class="empty-state" hidden>
       <div class="empty-icon">🌍</div>
       <h3>No members found</h3>
-      <p>Try another name or interest.</p>
+      <p>There are no matching visible members right now.</p>
     </div>
 
   </section>
@@ -90,4 +83,3 @@
 
 </body>
 </html>
-
