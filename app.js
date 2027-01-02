@@ -1,3 +1,4 @@
+
 import { supabase } from "./supabase.js";
 
 const SUPPORT_NUMBER = "263714562509";
@@ -11,7 +12,6 @@ const authForm = document.getElementById("authForm");
 let authMode = "register";
 let selectedPlan = "";
 
-// MOBILE MENU
 menuToggle.addEventListener("click", () => {
   navMenu.classList.toggle("open");
 });
@@ -22,7 +22,6 @@ navMenu.querySelectorAll("a").forEach(link => {
   });
 });
 
-// MODALS
 function openModal(modal) {
   modal.classList.add("show");
 }
@@ -52,7 +51,6 @@ document.addEventListener("keydown", event => {
   }
 });
 
-// LOGIN AND REGISTRATION
 function openAuth(mode) {
   authMode = mode;
 
@@ -130,6 +128,7 @@ authForm.addEventListener("submit", async event => {
         password,
         options: {
           data: {
+            username: username,
             display_name: username
           }
         }
