@@ -6,8 +6,6 @@ const profileForm = document.getElementById("profileForm");
 const username = document.getElementById("username");
 const displayName = document.getElementById("displayName");
 const bio = document.getElementById("bio");
-const locationInput = document.getElementById("location");
-const interests = document.getElementById("interests");
 const communityVisible = document.getElementById("communityVisible");
 
 const profileMessage = document.getElementById("profileMessage");
@@ -53,8 +51,6 @@ async function loadProfile() {
         username,
         display_name,
         bio,
-        location,
-        interests,
         community_visible
       `)
       .eq("id", currentUser.id)
@@ -69,8 +65,6 @@ async function loadProfile() {
       username.value = data.username || "";
       displayName.value = data.display_name || "";
       bio.value = data.bio || "";
-      locationInput.value = data.location || "";
-      interests.value = data.interests || "";
       communityVisible.checked = data.community_visible === true;
 
       updateProfilePreview(data.display_name || "");
@@ -100,8 +94,6 @@ profileForm.addEventListener("submit", async (event) => {
     username: username.value.trim(),
     display_name: displayName.value.trim(),
     bio: bio.value.trim(),
-    location: locationInput.value.trim(),
-    interests: interests.value.trim(),
     community_visible: communityVisible.checked
   };
 
