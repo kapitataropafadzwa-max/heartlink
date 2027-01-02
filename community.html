@@ -4,57 +4,59 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover the HeartLink community.">
   <title>Community | HeartLink</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="community.css">
 </head>
 <body>
 
-<header class="header">
-  <div class="logo">
+<header class="community-header">
+  <a href="dashboard.html" class="brand">
     <img src="heartlink-logo.png" alt="HeartLink logo">
     <span>HeartLink</span>
-  </div>
+  </a>
 
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="profile.html">My Profile</a>
-    <button id="logoutButton" type="button">Logout</button>
-  </nav>
+  <a href="dashboard.html" class="back-link">← Dashboard</a>
 </header>
 
-<main class="about">
-  <h1>HeartLink Community</h1>
-  <p>Discover people and build friendships through shared interests.</p>
+<main class="community-container">
 
-  <section>
-    <h2>Find Community Members</h2>
-
-    <form id="searchForm">
-      <label for="searchInput">Search by display name</label>
-      <input
-        id="searchInput"
-        type="search"
-        maxlength="40"
-        placeholder="Search members..."
-      >
-      <button type="submit">Search</button>
-      <button type="button" id="showAll">Show All</button>
-    </form>
+  <section class="community-welcome">
+    <p class="eyebrow">HEARTLINK COMMUNITY</p>
+    <h1>Discover your community.</h1>
+    <p>Find people who share your interests and build meaningful friendships.</p>
   </section>
 
-  <section>
-    <h2>Community Members</h2>
-    <p id="communityMessage" role="status">Loading members...</p>
-    <div id="membersList"></div>
+  <section class="community-tools">
+    <input
+      type="search"
+      id="memberSearch"
+      placeholder="Search members..."
+      aria-label="Search members"
+    >
+
+    <select id="memberFilter" aria-label="Filter members">
+      <option value="all">All members</option>
+      <option value="newest">Newest members</option>
+    </select>
   </section>
 
-  <section>
-    <h2>My Connection Requests</h2>
-    <div id="requestsList"></div>
+  <section class="members-section">
+    <div class="section-heading">
+      <h2>Community Members</h2>
+      <p id="memberCount">Loading members...</p>
+    </div>
+
+    <div id="communityMessage" role="status">
+      Loading the community...
+    </div>
+
+    <div id="membersGrid" class="members-grid"></div>
   </section>
+
 </main>
 
-<footer>
+<footer class="community-footer">
   <p>© 2027 HeartLink. Connecting People. Building Friendships.</p>
 </footer>
 
@@ -62,3 +64,4 @@
 
 </body>
 </html>
+
