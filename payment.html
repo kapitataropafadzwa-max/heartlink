@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HeartLink membership payment requests.">
+  <title>Membership Payment | HeartLink</title>
+  <link rel="stylesheet" href="payment.css">
+</head>
+<body>
+
+<header class="payment-header">
+  <a href="dashboard.html" class="brand">HeartLink</a>
+
+  <nav>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="membership.html">Membership</a>
+    <button id="logoutButton" type="button">Logout</button>
+  </nav>
+</header>
+
+<main class="payment-container">
+
+  <section class="payment-hero">
+    <span class="eyebrow">HEARTLINK MEMBERSHIP</span>
+    <h1>Membership payment</h1>
+    <p>Review your selected plan and payment information.</p>
+  </section>
+
+  <section class="payment-card">
+
+    <h2>Selected membership</h2>
+
+    <div class="payment-summary">
+      <div>
+        <span>Membership plan</span>
+        <strong id="selectedPlan">Not selected</strong>
+      </div>
+
+      <div>
+        <span>Membership price</span>
+        <strong id="selectedPrice">$0.00 / month</strong>
+      </div>
+    </div>
+
+    <div class="payment-method">
+      <h2>Payment method</h2>
+
+      <div class="method-option">
+        <div class="ecocash-icon">E</div>
+        <div>
+          <h3>EcoCash</h3>
+          <p>Payment arrangements will be confirmed through official support.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="payment-notice">
+      <h3>Important payment information</h3>
+      <p>
+        HeartLink does not currently process payments. A parent,
+        guardian or authorised account holder should handle any
+        real payment.
+      </p>
+      <p>
+        Never share your EcoCash PIN, password or OTP with anyone.
+        HeartLink will never ask you for these details.
+      </p>
+    </div>
+
+    <button id="paymentRequestButton" type="button" disabled>
+      Payment requests coming soon
+    </button>
+
+    <p id="paymentMessage" class="payment-message">
+      Secure payment verification is not yet available.
+    </p>
+
+    <a href="membership.html" class="back-link">
+      ← Back to Membership
+    </a>
+
+  </section>
+
+</main>
+
+<script type="module" src="payment.js"></script>
+</body>
+</html>
