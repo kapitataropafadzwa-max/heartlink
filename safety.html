@@ -1,0 +1,90 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HeartLink Safety Centre">
+  <title>Safety Centre | HeartLink</title>
+  <link rel="stylesheet" href="safety.css">
+</head>
+<body>
+
+<header class="safety-header">
+  <a href="dashboard.html" class="logo">HeartLink</a>
+  <a href="settings.html" class="back-link">Back to Settings</a>
+</header>
+
+<main class="safety-container">
+
+  <section class="safety-intro">
+    <h1>Safety Centre</h1>
+    <p>Your safety matters. Find support and report behaviour that makes the community unsafe.</p>
+  </section>
+
+  <section class="safety-card">
+    <h2>Report a Concern</h2>
+    <p>Use this section to report harassment, inappropriate content, suspicious accounts or other safety concerns.</p>
+
+    <form id="reportForm">
+
+      <label for="reportType">Type of concern</label>
+      <select id="reportType" required>
+        <option value="">Choose a category</option>
+        <option value="harassment">Harassment or bullying</option>
+        <option value="inappropriate">Inappropriate content</option>
+        <option value="fake">Fake or suspicious account</option>
+        <option value="privacy">Privacy concern</option>
+        <option value="other">Other safety concern</option>
+      </select>
+
+      <label for="reportedUsername">Username of account (if applicable)</label>
+      <input
+        type="text"
+        id="reportedUsername"
+        maxlength="30"
+        placeholder="Enter username"
+      >
+
+      <label for="reportDetails">Describe your concern</label>
+      <textarea
+        id="reportDetails"
+        rows="5"
+        maxlength="1000"
+        placeholder="Explain what happened..."
+        required
+      ></textarea>
+
+      <button type="submit" id="submitReport">
+        Submit Report
+      </button>
+
+      <p id="reportMessage" role="status"></p>
+    </form>
+  </section>
+
+  <section class="safety-card">
+    <h2>Blocked Accounts</h2>
+    <p>Manage accounts you have blocked. Your blocked accounts will appear here once blocking is connected to the secure backend.</p>
+
+    <div id="blockedAccounts" class="empty-state">
+      <p>No blocked accounts are currently available to display.</p>
+    </div>
+  </section>
+
+  <section class="safety-note">
+    <h2>Important Safety Advice</h2>
+    <ul>
+      <li>Never share your password or verification codes.</li>
+      <li>Do not share your home address or private information publicly.</li>
+      <li>Do not send money to strangers.</li>
+      <li>Report suspicious or harmful behaviour.</li>
+      <li>Keep conversations appropriate and respectful.</li>
+    </ul>
+  </section>
+
+</main>
+
+<script type="module" src="safety.js"></script>
+</body>
+</html>
