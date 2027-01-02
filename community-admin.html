@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Community Management | HeartLink</title>
+  <link rel="stylesheet" href="admin.css">
+  <style>
+    .community-container {
+      max-width: 1100px;
+      margin: 35px auto;
+      padding: 20px;
+    }
+    .community-card {
+      background: white;
+      border: 1px solid #e9e4f2;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 14px 0;
+    }
+    .community-card p {
+      overflow-wrap: anywhere;
+    }
+    .community-card button {
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #7547e8;
+      color: white;
+      cursor: pointer;
+    }
+    #communitySearch {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      margin: 15px 0;
+    }
+    .community-status {
+      color: #777187;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+<header class="admin-header">
+  <a href="admin.html" class="brand">HeartLink <span>Admin</span></a>
+  <nav>
+    <a href="admin.html">Dashboard</a>
+    <button id="adminLogout" type="button">Logout</button>
+  </nav>
+</header>
+
+<main class="community-container">
+  <h1>Community Management</h1>
+  <p>Review member profiles and manage community visibility.</p>
+
+  <input
+    id="communitySearch"
+    type="search"
+    placeholder="Search members..."
+    aria-label="Search members"
+  >
+
+  <p id="communityMessage" role="status">Loading community...</p>
+  <section id="communityList"></section>
+</main>
+
+<script type="module" src="community-admin.js"></script>
+</body>
+</html>
