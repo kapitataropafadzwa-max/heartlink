@@ -1,0 +1,261 @@
+
+:root {
+  --purple: #7547E8;
+  --coral: #FF526D;
+  --dark: #21183D;
+  --white: #FFFFFF;
+  --background: #F7F5FC;
+  --text: #29243A;
+  --muted: #777187;
+  --border: #E9E4F2;
+  --shadow: 0 8px 25px rgba(33, 24, 61, 0.07);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+.payment-header {
+  background: var(--white);
+  padding: 18px 6%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  color: var(--purple);
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.payment-header nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.payment-header nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.payment-header nav a:hover {
+  color: var(--purple);
+}
+
+.payment-header nav button {
+  background: var(--purple);
+  color: var(--white);
+  border: none;
+  padding: 10px 17px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.payment-container {
+  max-width: 700px;
+  margin: 45px auto;
+  padding: 0 20px;
+}
+
+.payment-hero {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  color: var(--coral);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.payment-hero h1 {
+  color: var(--dark);
+  font-size: 32px;
+  margin: 13px 0;
+}
+
+.payment-hero p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.payment-card {
+  background: var(--white);
+  padding: 30px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.payment-card > h2,
+.payment-method h2 {
+  color: var(--dark);
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.payment-summary {
+  background: #F8F6FD;
+  padding: 20px;
+  border-radius: 11px;
+  margin-bottom: 28px;
+}
+
+.payment-summary div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 10px 0;
+}
+
+.payment-summary span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.payment-summary strong {
+  color: var(--dark);
+  font-size: 14px;
+  text-align: right;
+}
+
+.method-option {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  margin-bottom: 25px;
+}
+
+.ecocash-icon {
+  width: 45px;
+  height: 45px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #F0EAFE;
+  color: var(--purple);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.method-option h3 {
+  color: var(--dark);
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.method-option p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.payment-notice {
+  background: #FFF8EC;
+  border: 1px solid #F3E2BD;
+  padding: 18px;
+  border-radius: 10px;
+  margin-bottom: 25px;
+}
+
+.payment-notice h3 {
+  color: #75551B;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+
+.payment-notice p {
+  color: #715F3C;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 7px;
+}
+
+#paymentRequestButton {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 9px;
+  background: var(--purple);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#paymentRequestButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.payment-message {
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 17px 0;
+}
+
+.back-link {
+  display: block;
+  text-align: center;
+  color: var(--purple);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 20px;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .payment-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .payment-header nav {
+    gap: 15px;
+  }
+
+  .payment-container {
+    margin: 30px auto;
+  }
+
+  .payment-hero h1 {
+    font-size: 26px;
+  }
+
+  .payment-card {
+    padding: 20px;
+  }
+
+  .payment-summary div {
+    align-items: flex-start;
+  }
+}
