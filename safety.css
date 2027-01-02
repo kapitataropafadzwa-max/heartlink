@@ -1,0 +1,202 @@
+
+:root {
+  --purple: #7547E8;
+  --dark: #21183D;
+  --background: #F7F5FC;
+  --white: #FFFFFF;
+  --text: #29243A;
+  --muted: #777187;
+  --border: #E9E4F2;
+  --coral: #FF526D;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+}
+
+.safety-header {
+  background: var(--white);
+  padding: 18px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  color: var(--purple);
+  font-size: 23px;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.back-link {
+  color: var(--purple);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.safety-container {
+  width: 90%;
+  max-width: 850px;
+  margin: 35px auto;
+}
+
+.safety-intro {
+  margin-bottom: 25px;
+}
+
+.safety-intro h1 {
+  color: var(--dark);
+  font-size: 29px;
+  margin-bottom: 8px;
+}
+
+.safety-intro p,
+.safety-card > p {
+  color: var(--muted);
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.safety-card {
+  background: var(--white);
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.safety-card h2,
+.safety-note h2 {
+  color: var(--dark);
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.safety-card > p {
+  margin-bottom: 20px;
+}
+
+#reportForm {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#reportForm label {
+  font-weight: bold;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+#reportForm input,
+#reportForm select,
+#reportForm textarea {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+
+#reportForm input:focus,
+#reportForm select:focus,
+#reportForm textarea:focus {
+  border-color: var(--purple);
+}
+
+#reportForm textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+#submitReport {
+  background: var(--purple);
+  color: var(--white);
+  border: none;
+  padding: 14px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+#submitReport:hover {
+  opacity: 0.9;
+}
+
+#submitReport:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+#reportMessage {
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.empty-state {
+  background: var(--background);
+  border-radius: 9px;
+  padding: 22px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.safety-note {
+  background: #F0EAFE;
+  border: 1px solid #DED3FC;
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 30px;
+}
+
+.safety-note ul {
+  padding-left: 20px;
+  color: var(--text);
+  line-height: 2;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .safety-header {
+    padding: 16px 5%;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .safety-container {
+    width: 92%;
+    margin: 25px auto;
+  }
+
+  .safety-intro h1 {
+    font-size: 25px;
+  }
+
+  .safety-card {
+    padding: 19px;
+  }
+
+  .back-link {
+    font-size: 12px;
+  }
+}
