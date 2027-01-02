@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Discover the HeartLink community.">
+  <meta name="theme-color" content="#7547E8">
   <title>Community | HeartLink</title>
   <link rel="stylesheet" href="community.css">
 </head>
@@ -16,7 +17,11 @@
     <span>HeartLink</span>
   </a>
 
-  <a href="dashboard.html" class="back-link">← Dashboard</a>
+  <nav class="community-nav">
+    <a href="dashboard.html">Dashboard</a>
+    <a href="profile.html">My Profile</a>
+    <button id="logoutButton" type="button">Logout</button>
+  </nav>
 </header>
 
 <main class="community-container">
@@ -24,14 +29,17 @@
   <section class="community-welcome">
     <p class="eyebrow">HEARTLINK COMMUNITY</p>
     <h1>Discover your community.</h1>
-    <p>Find people who share your interests and build meaningful friendships.</p>
+    <p>
+      Find people who share your interests and build meaningful friendships.
+    </p>
   </section>
 
   <section class="community-tools">
+
     <input
       type="search"
       id="memberSearch"
-      placeholder="Search members..."
+      placeholder="Search by name or username..."
       aria-label="Search members"
     >
 
@@ -39,12 +47,23 @@
       <option value="all">All members</option>
       <option value="newest">Newest members</option>
     </select>
+
+    <input
+      type="text"
+      id="interestSearch"
+      placeholder="Filter by interest..."
+      aria-label="Filter by interest"
+    >
+
   </section>
 
   <section class="members-section">
+
     <div class="section-heading">
-      <h2>Community Members</h2>
-      <p id="memberCount">Loading members...</p>
+      <div>
+        <h2>Community Members</h2>
+        <p id="memberCount">Loading members...</p>
+      </div>
     </div>
 
     <div id="communityMessage" role="status">
@@ -52,6 +71,13 @@
     </div>
 
     <div id="membersGrid" class="members-grid"></div>
+
+    <div id="emptyState" class="empty-state" hidden>
+      <div class="empty-icon">🌍</div>
+      <h3>No members found</h3>
+      <p>Try another name or interest.</p>
+    </div>
+
   </section>
 
 </main>
