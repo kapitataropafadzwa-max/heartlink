@@ -1,78 +1,24 @@
 
 import { supabase } from "./supabase.js";
 
-// Main elements
+// Dashboard elements
 const dashboardMessage = document.getElementById("dashboardMessage");
 const logoutButton = document.getElementById("logoutButton");
 
-const profileDisplayName = document.getElementById("profileDisplayName");
-const profileEmail = document.getElementById("profileEmail");
-const profileInitial = document.getElementById("profileInitial");
+const userName = document.getElementById("userName");
+const profileName = document.getElementById("profileName");
+const userEmail = document.getElementById("userEmail");
+const userInitial = document.getElementById("userInitial");
 
-// Navigation
-const navItems = document.querySelectorAll(".nav-item");
-const dashboardViews = document.querySelectorAll(".dashboard-view");
-
-// Switch dashboard screens
-function showView(viewId) {
-  dashboardViews.forEach((view) => {
-    view.classList.toggle("active", view.id === viewId);
-  });
-
-  navItems.forEach((item) => {
-    item.classList.toggle(
-      "active",
-      item.dataset.view === viewId
-    );
-  });
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-// Bottom navigation
-navItems.forEach((item) => {
-  item.addEventListener("click", () => {
-    showView(item.dataset.view);
-  });
-});
-
-// Other buttons that open dashboard sections
-document.querySelectorAll("[data-open-view]").forEach((button) => {
-  button.addEventListener("click", () => {
-    showView(button.dataset.openView);
-  });
-});
-
-// Chat filters
-const filterButtons = document.querySelectorAll(".filter-button");
-
-filterButtons.forEach((button) => {
-  button.addEventListener("click", () => {
-    filterButtons.forEach((filter) => {
-      filter.classList.remove("active");
-    });
-
-    button.classList.add("active");
-  });
-});
-
-// Search conversations
-const chatSearch = document.getElementById("chatSearch");
-
-if (chatSearch) {
-  chatSearch.addEventListener("input", () => {
-    const searchText = chatSearch.value.toLowerCase();
-
-    document.querySelectorAll(".conversation-row").forEach((row) => {
-      const matches = row.textContent.toLowerCase().includes(searchText);
-      row.style.display = matches ? "" : "none";
-    });
-  });
+// Display messages
+function showMessage(message, isError = false) {
+  dashboardMessage.textContent = message;
+  dashboardMessage.style.color = isError ? "#d93025" : "#777187";
 }
 
 // Load account information
 async function loadDashboard() {
-  dashboardMessage.textContent = "Loading your account...";
+  showMessage("Loading your account...");
 
   try {
     const { data, error } = await supabase.auth.getUser();
@@ -84,9 +30,10 @@ async function loadDashboard() {
 
     const user = data.user;
 
+    // Load member profile
     const { data: profile, error: profileError } = await supabase
       .from("profiles")
-      .select("display_name")
+      .select("display_name, username")
       .eq("id", user.id)
       .maybeSingle();
 
@@ -94,8 +41,10 @@ async function loadDashboard() {
       console.error("Profile loading error:", profileError);
     }
 
+    // Determine display name
     const name =
       profile?.display_name ||
+      profile?.username ||
       user.user_metadata?.display_name ||
       user.user_metadata?.username ||
       "HeartLink Member";
@@ -103,19 +52,21 @@ async function loadDashboard() {
     const email = user.email || "Email unavailable";
     const initial = name.charAt(0).toUpperCase();
 
-    profileDisplayName.textContent = name;
-    profileEmail.textContent = email;
-    profileInitial.textContent = initial;
+    // Update dashboard
+    userName.textContent = name;
+    profileName.textContent = name;
+    userEmail.textContent = email;
+    userInitial.textContent = initial;
 
-    dashboardMessage.textContent = "";
-
-    showView("chatsView");
+    showMessage("");
 
   } catch (error) {
     console.error("Dashboard error:", error);
 
-    dashboardMessage.textContent =
-      "Unable to load your account. Please refresh.";
+    showMessage(
+      "Unable to load your account. Please refresh.",
+      true
+    );
   }
 }
 
@@ -136,14 +87,13 @@ logoutButton.addEventListener("click", async () => {
   } catch (error) {
     console.error("Logout error:", error);
 
-    dashboardMessage.textContent =
-      "Logout failed. Please try again.";
+    showMessage("Logout failed. Please try again.", true);
 
     logoutButton.disabled = false;
-    logoutButton.textContent = "Log out";
+    logoutButton.textContent = "Logout";
   }
 });
 
-// Start
+// Start dashboard
 loadDashboard();
 
